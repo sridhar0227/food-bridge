@@ -1,0 +1,2683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Bridge — Food Donation & NGO Network</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8faf9;
+      --content: #f1f5f3;
+      --card: #ffffff;
+      --card-border: #e5ebe7;
+      --border: #d5dfd9;
+      --foreground: #14221b;
+      --muted-foreground: #52665c;
+      --primary: #15803d;
+      --primary-foreground: #ffffff;
+      --success: #16a34a;
+      --warning: #b45309;
+      --error: #dc2626;
+      --link: #0284c7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0f1613;
+        --content: #16201b;
+        --card: #1a2620;
+        --card-border: #26372e;
+        --border: #31463b;
+        --foreground: #edf4f0;
+        --muted-foreground: #9cb2a6;
+        --primary: #22c55e;
+        --primary-foreground: #052e16;
+        --success: #4ade80;
+        --warning: #fbbf24;
+        --error: #f87171;
+        --link: #38bdf8;
+      }
+    }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-strip::-webkit-scrollbar { display: none; }
+    .tab-strip { -ms-overflow-style: none; scrollbar-width: none; }
+    /* Safe color-mix helpers for CSS variable opacity tokens across Tailwind v3/v4 */
+    .bg-\[var\(--card\)\]\/95 { background-color: color-mix(in srgb, var(--card) 95%, transparent) !important; }
+    .bg-\[var\(--content\)\]\/60 { background-color: color-mix(in srgb, var(--content) 60%, transparent) !important; }
+    .bg-\[var\(--primary\)\]\/12 { background-color: color-mix(in srgb, var(--primary) 12%, transparent) !important; }
+    .bg-\[var\(--primary\)\]\/15 { background-color: color-mix(in srgb, var(--primary) 15%, transparent) !important; }
+    .bg-\[var\(--success\)\]\/10 { background-color: color-mix(in srgb, var(--success) 10%, transparent) !important; }
+    .bg-\[var\(--success\)\]\/12 { background-color: color-mix(in srgb, var(--success) 12%, transparent) !important; }
+    .bg-\[var\(--success\)\]\/15 { background-color: color-mix(in srgb, var(--success) 15%, transparent) !important; }
+    .bg-\[var\(--warning\)\]\/10 { background-color: color-mix(in srgb, var(--warning) 10%, transparent) !important; }
+    .bg-\[var\(--warning\)\]\/15 { background-color: color-mix(in srgb, var(--warning) 15%, transparent) !important; }
+    .bg-\[var\(--warning\)\]\/20 { background-color: color-mix(in srgb, var(--warning) 20%, transparent) !important; }
+    .bg-\[var\(--error\)\]\/10 { background-color: color-mix(in srgb, var(--error) 10%, transparent) !important; }
+    .bg-\[var\(--error\)\]\/15 { background-color: color-mix(in srgb, var(--error) 15%, transparent) !important; }
+    .bg-\[var\(--link\)\]\/12 { background-color: color-mix(in srgb, var(--link) 12%, transparent) !important; }
+    .bg-\[var\(--link\)\]\/15 { background-color: color-mix(in srgb, var(--link) 15%, transparent) !important; }
+    .bg-\[var\(--link\)\]\/20 { background-color: color-mix(in srgb, var(--link) 20%, transparent) !important; }
+    .border-\[var\(--primary\)\]\/25 { border-color: color-mix(in srgb, var(--primary) 25%, transparent) !important; }
+    .border-\[var\(--primary\)\]\/40 { border-color: color-mix(in srgb, var(--primary) 40%, transparent) !important; }
+    .border-\[var\(--primary\)\]\/45 { border-color: color-mix(in srgb, var(--primary) 45%, transparent) !important; }
+    .border-\[var\(--primary\)\]\/50 { border-color: color-mix(in srgb, var(--primary) 50%, transparent) !important; }
+    .border-\[var\(--primary\)\]\/60 { border-color: color-mix(in srgb, var(--primary) 60%, transparent) !important; }
+    .border-\[var\(--success\)\]\/25 { border-color: color-mix(in srgb, var(--success) 25%, transparent) !important; }
+    .border-\[var\(--success\)\]\/35 { border-color: color-mix(in srgb, var(--success) 35%, transparent) !important; }
+    .border-\[var\(--success\)\]\/40 { border-color: color-mix(in srgb, var(--success) 40%, transparent) !important; }
+    .border-\[var\(--warning\)\]\/30 { border-color: color-mix(in srgb, var(--warning) 30%, transparent) !important; }
+    .border-\[var\(--warning\)\]\/40 { border-color: color-mix(in srgb, var(--warning) 40%, transparent) !important; }
+    .border-\[var\(--warning\)\]\/45 { border-color: color-mix(in srgb, var(--warning) 45%, transparent) !important; }
+    .border-\[var\(--warning\)\]\/50 { border-color: color-mix(in srgb, var(--warning) 50%, transparent) !important; }
+    .border-\[var\(--error\)\]\/25 { border-color: color-mix(in srgb, var(--error) 25%, transparent) !important; }
+    .border-\[var\(--error\)\]\/35 { border-color: color-mix(in srgb, var(--error) 35%, transparent) !important; }
+    .border-\[var\(--error\)\]\/40 { border-color: color-mix(in srgb, var(--error) 40%, transparent) !important; }
+    .border-\[var\(--link\)\]\/25 { border-color: color-mix(in srgb, var(--link) 25%, transparent) !important; }
+    .border-\[var\(--link\)\]\/40 { border-color: color-mix(in srgb, var(--link) 40%, transparent) !important; }
+    .hover\:bg-\[var\(--error\)\]\/10:hover { background-color: color-mix(in srgb, var(--error) 10%, transparent) !important; }
+    .hover\:bg-\[var\(--content\)\]\/60:hover { background-color: color-mix(in srgb, var(--content) 60%, transparent) !important; }
+    .hover\:border-\[var\(--primary\)\]\/40:hover { border-color: color-mix(in srgb, var(--primary) 40%, transparent) !important; }
+    .hover\:border-\[var\(--primary\)\]\/45:hover { border-color: color-mix(in srgb, var(--primary) 45%, transparent) !important; }
+    .hover\:border-\[var\(--primary\)\]\/50:hover { border-color: color-mix(in srgb, var(--primary) 50%, transparent) !important; }
+    .hover\:border-\[var\(--primary\)\]\/60:hover { border-color: color-mix(in srgb, var(--primary) 60%, transparent) !important; }
+    .ring-\[var\(--primary\)\]\/20 { --tw-ring-color: color-mix(in srgb, var(--primary) 20%, transparent) !important; }
+    .focus\:ring-\[var\(--primary\)\]\/40:focus { --tw-ring-color: color-mix(in srgb, var(--primary) 40%, transparent) !important; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen">
+  <div id="app"></div>
+  <div id="modal-root"></div>
+  <div id="toast-root" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'foodbridge_state_v1';
+
+      const CATEGORIES = [
+        'Cooked Meals',
+        'Bakery & Bread',
+        'Dry Rations',
+        'Fresh Produce',
+        'Packaged Food',
+        'Dairy & Beverages'
+      ];
+
+      const NOW = Date.now();
+      const hrs = (h) => new Date(NOW + h * 3600000).toISOString();
+      const ago = (h) => new Date(NOW - h * 3600000).toISOString();
+
+      function createSeedData() {
+        return {
+          users: [
+            {
+              id: 'u-donor-1',
+              name: 'Rohan Mehta',
+              email: 'donor@foodbridge.org',
+              password: 'donor123',
+              role: 'donor',
+              organization: 'Cardamom Table Kitchen',
+              phone: '+91 98450 22104',
+              city: 'Bengaluru',
+              address: '14 Indiranagar 100 Feet Rd, Bengaluru',
+              docType: 'FSSAI Food License',
+              docNumber: 'FSSAI-212240190083',
+              status: 'verified',
+              joinedAt: ago(720),
+              verifiedAt: ago(680),
+              notes: 'Verified commercial kitchen with hygienic hot-pack containers.',
+              bio: 'Neighborhood dining kitchen donating surplus freshly cooked lunch and dinner trays.'
+            },
+            {
+              id: 'u-vol-1',
+              name: 'Priya Nair',
+              email: 'volunteer@foodbridge.org',
+              password: 'volunteer123',
+              role: 'volunteer',
+              organization: 'Eastside Pickup Riders',
+              phone: '+91 99012 77340',
+              city: 'Bengaluru',
+              address: 'Koramangala 4th Block, Bengaluru',
+              docType: 'Driving License ID',
+              docNumber: 'KA01-2021004419',
+              status: 'verified',
+              joinedAt: ago(540),
+              verifiedAt: ago(510),
+              notes: 'Active evening volunteer equipped with insulated carrier boxes.',
+              bio: 'Supports fast local food rescue runs between restaurants and community shelters.'
+            },
+            {
+              id: 'u-ngo-1',
+              name: 'Ananya Sharma',
+              email: 'ngo@foodbridge.org',
+              password: 'ngo123',
+              role: 'ngo',
+              organization: 'Annapurna Community Trust',
+              phone: '+91 80412 33980',
+              city: 'Bengaluru',
+              address: '82 Ulsoor Lake Rd, Halasuru, Bengaluru',
+              docType: 'NGO 12A / 80G Reg',
+              docNumber: 'NGO-KA-2018-0412',
+              status: 'verified',
+              joinedAt: ago(1400),
+              verifiedAt: ago(1380),
+              notes: 'Registered shelter kitchen serving daily evening meals.',
+              bio: 'Runs three community dining centers providing warm nutritious meals to families and seniors.',
+              ngoInfo: {
+                hours: '7:30 AM – 10:30 PM',
+                dailyCapacity: 320,
+                currentNeed: 75,
+                distanceKm: 2.8,
+                acceptedFood: ['Cooked Meals', 'Dry Rations', 'Bakery & Bread', 'Fresh Produce']
+              }
+            },
+            {
+              id: 'u-admin-1',
+              name: 'Vikram Rao',
+              email: 'admin@foodbridge.org',
+              password: 'admin123',
+              role: 'admin',
+              organization: 'Food Bridge Operations',
+              phone: '+91 98800 10001',
+              city: 'Bengaluru',
+              address: 'MG Road Hub, Bengaluru',
+              docType: 'Platform Admin',
+              docNumber: 'MB-OPS-001',
+              status: 'verified',
+              joinedAt: ago(2000),
+              verifiedAt: ago(2000),
+              notes: 'Primary verification administrator.',
+              bio: 'Oversees donor, volunteer, and NGO profile verification and food safety standards.'
+            },
+            {
+              id: 'u-ngo-2',
+              name: 'Deepak Verma',
+              email: 'seva@foodbridge.org',
+              password: 'ngo123',
+              role: 'ngo',
+              organization: 'Seva Grain & Roti Bank',
+              phone: '+91 22490 88210',
+              city: 'Mumbai',
+              address: '29 Dadar West Station Rd, Mumbai',
+              docType: 'NGO 12A / 80G Reg',
+              docNumber: 'NGO-MH-2020-1189',
+              status: 'verified',
+              joinedAt: ago(980),
+              verifiedAt: ago(940),
+              notes: 'Verified transit-hub meal bank.',
+              bio: 'Collects packaged food, breads, and dry rations for daily commuter shelters.',
+              ngoInfo: {
+                hours: '6:30 AM – 9:30 PM',
+                dailyCapacity: 450,
+                currentNeed: 120,
+                distanceKm: 4.6,
+                acceptedFood: ['Dry Rations', 'Packaged Food', 'Bakery & Bread', 'Cooked Meals']
+              }
+            },
+            {
+              id: 'u-ngo-3',
+              name: 'Neha Gupta',
+              email: 'karuna@foodbridge.org',
+              password: 'ngo123',
+              role: 'ngo',
+              organization: 'Karuna Meal Collective',
+              phone: '+91 20671 44512',
+              city: 'Pune',
+              address: '5 Shivajinagar Lane 3, Pune',
+              docType: 'NGO 12A / 80G Reg',
+              docNumber: 'NGO-MH-2021-0764',
+              status: 'verified',
+              joinedAt: ago(610),
+              verifiedAt: ago(590),
+              notes: 'Verified child nutrition collective.',
+              bio: 'Supports after-school kitchens with produce, dairy, and balanced cooked meals.',
+              ngoInfo: {
+                hours: '8:00 AM – 8:30 PM',
+                dailyCapacity: 240,
+                currentNeed: 45,
+                distanceKm: 6.1,
+                acceptedFood: ['Fresh Produce', 'Dairy & Beverages', 'Cooked Meals', 'Packaged Food']
+              }
+            },
+            {
+              id: 'u-ngo-4',
+              name: 'Suresh Patel',
+              email: 'hearth@foodbridge.org',
+              password: 'ngo123',
+              role: 'ngo',
+              organization: 'Warm Hearth Kitchen',
+              phone: '+91 40275 61209',
+              city: 'Hyderabad',
+              address: '112 Jubilee Enclave, Hyderabad',
+              docType: 'Trust Registration Cert',
+              docNumber: 'TS-TRUST-2025-882',
+              status: 'pending',
+              joinedAt: ago(18),
+              verifiedAt: null,
+              notes: '',
+              bio: 'New community pantry requesting onboarding to collect weekend catering surplus.',
+              ngoInfo: {
+                hours: '9:00 AM – 9:00 PM',
+                dailyCapacity: 180,
+                currentNeed: 60,
+                distanceKm: 5.4,
+                acceptedFood: ['Cooked Meals', 'Dry Rations', 'Packaged Food']
+              }
+            },
+            {
+              id: 'u-donor-2',
+              name: 'Kavita Desai',
+              email: 'kavita@bakeshop.in',
+              password: 'donor123',
+              role: 'donor',
+              organization: 'Morning Crumb Bakery',
+              phone: '+91 98201 55312',
+              city: 'Mumbai',
+              address: '17 Bandra Hill Rd, Mumbai',
+              docType: 'FSSAI Food License',
+              docNumber: 'FSSAI-115240018842',
+              status: 'pending',
+              joinedAt: ago(11),
+              verifiedAt: null,
+              notes: '',
+              bio: 'Artisan bakery donating unsold evening loaves, buns, and packaged muffins.'
+            },
+            {
+              id: 'u-vol-2',
+              name: 'Arjun Kulkarni',
+              email: 'arjun.k@riders.in',
+              password: 'volunteer123',
+              role: 'volunteer',
+              organization: 'Independent Volunteer',
+              phone: '+91 97640 31820',
+              city: 'Pune',
+              address: 'Kothrud Main Rd, Pune',
+              docType: 'National ID Card',
+              docNumber: 'ID-MH12-449021',
+              status: 'pending',
+              joinedAt: ago(5),
+              verifiedAt: null,
+              notes: '',
+              bio: 'Available weekday nights with a hatchback for bulk dry ration pickups.'
+            },
+            {
+              id: 'u-donor-3',
+              name: 'Meera Iyer',
+              email: 'meera@deccanstay.in',
+              password: 'donor123',
+              role: 'donor',
+              organization: 'Deccan Courtyard Hotel',
+              phone: '+91 98490 71422',
+              city: 'Hyderabad',
+              address: '45 Banjara Hills Rd 12, Hyderabad',
+              docType: 'FSSAI Food License',
+              docNumber: 'FSSAI-136220140991',
+              status: 'verified',
+              joinedAt: ago(420),
+              verifiedAt: ago(390),
+              notes: 'Banquet kitchen with strict temperature logging.',
+              bio: 'Regularly shares sealed surplus buffet trays after corporate conferences.'
+            },
+            {
+              id: 'u-donor-4',
+              name: 'Rahul Joshi',
+              email: 'rahul@popupbites.in',
+              password: 'donor123',
+              role: 'donor',
+              organization: 'StreetBox Popup',
+              phone: '+91 98111 20934',
+              city: 'Pune',
+              address: 'Viman Nagar Market, Pune',
+              docType: 'FSSAI Food License',
+              docNumber: 'PENDING-UPLOAD',
+              status: 'rejected',
+              joinedAt: ago(72),
+              verifiedAt: null,
+              notes: 'Missing valid FSSAI certificate number. Please update profile and reapply.',
+              bio: 'Weekend food stall seeking surplus pickup partner.'
+            }
+          ],
+          donations: [
+            {
+              id: 'DN-1041',
+              title: 'Vegetable Pulao & Dal Meal Boxes',
+              category: 'Cooked Meals',
+              quantity: 45,
+              unit: 'Meal Boxes',
+              donorId: 'u-donor-1',
+              ngoId: 'u-ngo-1',
+              volunteerId: null,
+              pickupAddress: '14 Indiranagar 100 Feet Rd, Bengaluru',
+              phone: '+91 98450 22104',
+              preparedAt: ago(1.5),
+              expiresAt: hrs(4.5),
+              handover: 'Volunteer Pickup',
+              dietary: ['Vegetarian', 'Hot-packed'],
+              notes: 'Packed in sealed biodegradable containers. Ready at side kitchen entrance.',
+              status: 'pending',
+              foodVerification: {
+                status: 'awaiting',
+                verifiedBy: null,
+                verifiedAt: null,
+                note: '',
+                checklist: []
+              },
+              timeline: [
+                {
+                  at: ago(1.5),
+                  actor: 'Rohan Mehta (Donor)',
+                  action: 'Donation Posted',
+                  detail: 'Listed 45 meal boxes for Annapurna Community Trust.'
+                }
+              ]
+            },
+            {
+              id: 'DN-1042',
+              title: 'Fresh Whole-Wheat Loaves & Buns',
+              category: 'Bakery & Bread',
+              quantity: 32,
+              unit: 'Packs',
+              donorId: 'u-donor-2',
+              ngoId: 'u-ngo-2',
+              volunteerId: null,
+              pickupAddress: '17 Bandra Hill Rd, Mumbai',
+              phone: '+91 98201 55312',
+              preparedAt: ago(3),
+              expiresAt: hrs(18),
+              handover: 'Volunteer Pickup',
+              dietary: ['Vegetarian', 'Sealed Packs'],
+              notes: 'All loaves bagged this evening; contains gluten.',
+              status: 'pending',
+              foodVerification: {
+                status: 'verified',
+                verifiedBy: 'Seva Grain & Roti Bank',
+                verifiedAt: ago(1),
+                note: 'Checked packaging batch and best-before window with bakery manager.',
+                checklist: [
+                  'Within safe expiry window',
+                  'Quantity and description verified',
+                  'Packaging sealed and hygienic',
+                  'Storage requirements confirmed'
+                ]
+              },
+              timeline: [
+                {
+                  at: ago(3),
+                  actor: 'Kavita Desai (Donor)',
+                  action: 'Donation Posted',
+                  detail: 'Listed 32 packs of bakery items for Seva Grain & Roti Bank.'
+                },
+                {
+                  at: ago(1),
+                  actor: 'Deepak Verma (NGO)',
+                  action: 'Food Verified',
+                  detail: 'Passed all 4 food safety checks. Ready to accept and dispatch volunteer.'
+                }
+              ]
+            },
+            {
+              id: 'DN-1043',
+              title: 'Sealed Banquet Rice, Curry & Chapati Trays',
+              category: 'Cooked Meals',
+              quantity: 60,
+              unit: 'Meals',
+              donorId: 'u-donor-3',
+              ngoId: 'u-ngo-1',
+              volunteerId: 'u-vol-1',
+              pickupAddress: '45 Banjara Hills Rd 12, Hyderabad',
+              phone: '+91 98490 71422',
+              preparedAt: ago(2),
+              expiresAt: hrs(3),
+              handover: 'Volunteer Pickup',
+              dietary: ['Vegetarian', 'Hot-packed'],
+              notes: 'Stainless foil-sealed chafing pans. Staff will assist loading at back gate.',
+              status: 'accepted',
+              foodVerification: {
+                status: 'verified',
+                verifiedBy: 'Annapurna Community Trust',
+                verifiedAt: ago(1.2),
+                note: 'Verified temperature log and seal integrity before pickup.',
+                checklist: [
+                  'Within safe expiry window',
+                  'Quantity and description verified',
+                  'Packaging sealed and hygienic',
+                  'Storage requirements confirmed'
+                ]
+              },
+              timeline: [
+                {
+                  at: ago(2),
+                  actor: 'Meera Iyer (Donor)',
+                  action: 'Donation Posted',
+                  detail: 'Listed 60 meals from conference surplus.'
+                },
+                {
+                  at: ago(1.2),
+                  actor: 'Ananya Sharma (NGO)',
+                  action: 'Food Verified & Accepted',
+                  detail: 'Verified safety checklist and accepted for evening distribution.'
+                },
+                {
+                  at: ago(0.7),
+                  actor: 'Priya Nair (Volunteer)',
+                  action: 'Pickup Claimed',
+                  detail: 'En route with insulated boxes; ETA 20 minutes.'
+                }
+              ]
+            },
+            {
+              id: 'DN-1044',
+              title: 'Rice Bags, Lentils & Cooking Oil Kits',
+              category: 'Dry Rations',
+              quantity: 25,
+              unit: 'kg',
+              donorId: 'u-donor-1',
+              ngoId: 'u-ngo-3',
+              volunteerId: null,
+              pickupAddress: '14 Indiranagar 100 Feet Rd, Bengaluru',
+              phone: '+91 98450 22104',
+              preparedAt: ago(10),
+              expiresAt: hrs(720),
+              handover: 'Donor Self Drop-off',
+              dietary: ['Vegan', 'Dry Storage'],
+              notes: 'Unopened 5 kg sacks, stacked in pantry alcove.',
+              status: 'accepted',
+              foodVerification: {
+                status: 'verified',
+                verifiedBy: 'Karuna Meal Collective',
+                verifiedAt: ago(6),
+                note: 'Confirmed sealed retail bags with valid manufacturing dates.',
+                checklist: [
+                  'Within safe expiry window',
+                  'Quantity and description verified',
+                  'Packaging sealed and hygienic',
+                  'Storage requirements confirmed'
+                ]
+              },
+              timeline: [
+                {
+                  at: ago(10),
+                  actor: 'Rohan Mehta (Donor)',
+                  action: 'Donation Posted',
+                  detail: 'Listed 25 kg of dry rations for Karuna Meal Collective.'
+                },
+                {
+                  at: ago(6),
+                  actor: 'Neha Gupta (NGO)',
+                  action: 'Food Verified & Accepted',
+                  detail: 'Accepted for drop-off at Shivajinagar storage room.'
+                }
+              ]
+            },
+            {
+              id: 'DN-1045',
+              title: 'Seasonal Fruits & Packaged Milk Cartons',
+              category: 'Fresh Produce',
+              quantity: 18,
+              unit: 'kg',
+              donorId: 'u-donor-3',
+              ngoId: 'u-ngo-3',
+              volunteerId: 'u-vol-1',
+              pickupAddress: '45 Banjara Hills Rd 12, Hyderabad',
+              phone: '+91 98490 71422',
+              preparedAt: ago(28),
+              expiresAt: hrs(12),
+              handover: 'Volunteer Pickup',
+              dietary: ['Vegetarian', 'Chilled'],
+              notes: 'Bananas, apples, and UHT milk cartons.',
+              status: 'completed',
+              foodVerification: {
+                status: 'verified',
+                verifiedBy: 'Karuna Meal Collective',
+                verifiedAt: ago(26),
+                note: 'Fresh condition confirmed upon photo inspection.',
+                checklist: [
+                  'Within safe expiry window',
+                  'Quantity and description verified',
+                  'Packaging sealed and hygienic',
+                  'Storage requirements confirmed'
+                ]
+              },
+              timeline: [
+                {
+                  at: ago(28),
+                  actor: 'Meera Iyer (Donor)',
+                  action: 'Donation Posted',
+                  detail: 'Posted 18 kg fresh fruit and milk cartons.'
+                },
+                {
+                  at: ago(26),
+                  actor: 'Neha Gupta (NGO)',
+                  action: 'Food Verified & Accepted',
+                  detail: 'Approved for afternoon school distribution.'
+                },
+                {
+                  at: ago(24),
+                  actor: 'Priya Nair (Volunteer)',
+                  action: 'Pickup Claimed',
+                  detail: 'Collected produce crates in chilled carrier.'
+                },
+                {
+                  at: ago(22.5),
+                  actor: 'Neha Gupta (NGO)',
+                  action: 'Donation Completed',
+                  detail: 'Received and distributed to 42 children.'
+                }
+              ]
+            },
+            {
+              id: 'DN-1046',
+              title: 'Cooked Lunch Thalis (Leftover Event)',
+              category: 'Cooked Meals',
+              quantity: 28,
+              unit: 'Meal Boxes',
+              donorId: 'u-donor-1',
+              ngoId: 'u-ngo-2',
+              volunteerId: 'u-vol-1',
+              pickupAddress: '14 Indiranagar 100 Feet Rd, Bengaluru',
+              phone: '+91 98450 22104',
+              preparedAt: ago(52),
+              expiresAt: ago(46),
+              handover: 'Volunteer Pickup',
+              dietary: ['Vegetarian'],
+              notes: 'Packaged right after midday service.',
+              status: 'completed',
+              foodVerification: {
+                status: 'verified',
+                verifiedBy: 'Seva Grain & Roti Bank',
+                verifiedAt: ago(51),
+                note: 'Safe and promptly packed.',
+                checklist: [
+                  'Within safe expiry window',
+                  'Quantity and description verified',
+                  'Packaging sealed and hygienic',
+                  'Storage requirements confirmed'
+                ]
+              },
+              timeline: [
+                {
+                  at: ago(52),
+                  actor: 'Rohan Mehta (Donor)',
+                  action: 'Donation Posted',
+                  detail: 'Listed 28 cooked lunch thalis.'
+                },
+                {
+                  at: ago(51),
+                  actor: 'Deepak Verma (NGO)',
+                  action: 'Food Verified & Accepted',
+                  detail: 'Approved and scheduled pickup.'
+                },
+                {
+                  at: ago(49.5),
+                  actor: 'Priya Nair (Volunteer)',
+                  action: 'Donation Completed',
+                  detail: 'Delivered safely to shelter kitchen.'
+                }
+              ]
+            }
+          ]
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.users) && Array.isArray(parsed.donations)) {
+              return parsed;
+            }
+          }
+        } catch (e) {
+          console.warn('Could not read saved state', e);
+        }
+        return createSeedData();
+      }
+
+      let db = loadState();
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+        } catch (e) {
+          console.warn('Could not save state', e);
+        }
+      }
+
+      const ui = {
+        currentUserId: null,
+        authTab: 'login',
+        authError: '',
+        view: 'donate', // 'donate' | 'available' | 'tracking' | 'admin'
+        menuOpen: false,
+        // Donate / NGO Directory filters
+        ngoSearch: '',
+        ngoFilter: 'all', // 'all' | 'verified' | 'Cooked Meals' | 'Dry Rations'
+        // Available Food filters
+        foodSearch: '',
+        foodVerifyFilter: 'all', // 'all' | 'awaiting' | 'verified' | 'flagged'
+        foodCategoryFilter: 'all',
+        // Tracking filters
+        trackStatusFilter: 'all', // 'all' | 'pending' | 'accepted' | 'completed' | 'flagged'
+        trackSearch: '',
+        // Admin filters
+        adminTab: 'profiles', // 'profiles' | 'overview'
+        adminSearch: '',
+        adminRoleFilter: 'all',
+        adminStatusFilter: 'all'
+      };
+
+      const esc = (v) =>
+        String(v ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+
+      function getCurrentUser() {
+        return db.users.find((u) => u.id === ui.currentUserId) || null;
+      }
+
+      function getUserById(id) {
+        return db.users.find((u) => u.id === id) || null;
+      }
+
+      function getNgos() {
+        return db.users.filter((u) => u.role === 'ngo');
+      }
+
+      function initials(name) {
+        return String(name || 'U')
+          .split(/\s+/)
+          .filter(Boolean)
+          .slice(0, 2)
+          .map((p) => p[0].toUpperCase())
+          .join('');
+      }
+
+      function fmtDate(iso) {
+        if (!iso) return '—';
+        const d = new Date(iso);
+        return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) + ', ' +
+               d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+      }
+
+      function relativeTime(iso) {
+        if (!iso) return '—';
+        const diffMs = Date.now() - new Date(iso).getTime();
+        const absMin = Math.round(Math.abs(diffMs) / 60000);
+        const past = diffMs >= 0;
+        if (absMin < 1) return 'just now';
+        if (absMin < 60) return past ? `${absMin}m ago` : `in ${absMin}m`;
+        const absHr = Math.round(absMin / 60);
+        if (absHr < 48) return past ? `${absHr}h ago` : `in ${absHr}h`;
+        const absDay = Math.round(absHr / 24);
+        return past ? `${absDay}d ago` : `in ${absDay}d`;
+      }
+
+      function expiryBadge(iso) {
+        const diffHr = (new Date(iso).getTime() - Date.now()) / 3600000;
+        if (diffHr <= 0) {
+          return { text: 'Expired', cls: 'text-[var(--error)] border-[var(--error)]/40 bg-[var(--error)]/10' };
+        }
+        if (diffHr <= 3) {
+          return { text: `${Math.max(1, Math.round(diffHr))}h left`, cls: 'text-[var(--warning)] border-[var(--warning)]/40 bg-[var(--warning)]/10' };
+        }
+        if (diffHr <= 24) {
+          return { text: `${Math.round(diffHr)}h left`, cls: 'text-[var(--success)] border-[var(--success)]/35 bg-[var(--success)]/10' };
+        }
+        return { text: `${Math.round(diffHr / 24)}d left`, cls: 'text-[var(--muted-foreground)] border-[var(--border)] bg-[var(--content)]' };
+      }
+
+      function roleBadge(role) {
+        const map = {
+          donor: { label: 'Food Donor', cls: 'bg-[var(--primary)]/12 text-[var(--primary)] border-[var(--primary)]/25' },
+          volunteer: { label: 'Volunteer', cls: 'bg-[var(--link)]/12 text-[var(--link)] border-[var(--link)]/25' },
+          ngo: { label: 'NGO Partner', cls: 'bg-[var(--success)]/12 text-[var(--success)] border-[var(--success)]/25' },
+          admin: { label: 'Admin', cls: 'bg-[var(--warning)]/15 text-[var(--warning)] border-[var(--warning)]/30' }
+        };
+        const r = map[role] || { label: role, cls: 'bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--border)]' };
+        return `<span class="inline-flex items-center px-2 py-0.5 rounded-full border text-xs font-medium whitespace-nowrap ${r.cls}">${esc(r.label)}</span>`;
+      }
+
+      function profileStatusBadge(status) {
+        if (status === 'verified') {
+          return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-xs font-medium border-[var(--success)]/35 bg-[var(--success)]/10 text-[var(--success)] whitespace-nowrap">${icon('check-circle', 'w-3.5 h-3.5')}Verified</span>`;
+        }
+        if (status === 'rejected') {
+          return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-xs font-medium border-[var(--error)]/35 bg-[var(--error)]/10 text-[var(--error)] whitespace-nowrap">${icon('x-circle', 'w-3.5 h-3.5')}Rejected</span>`;
+        }
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-xs font-medium border-[var(--warning)]/40 bg-[var(--warning)]/10 text-[var(--warning)] whitespace-nowrap">${icon('clock', 'w-3.5 h-3.5')}Pending Verification</span>`;
+      }
+
+      function foodVerifyBadge(fv) {
+        const s = fv?.status || 'awaiting';
+        if (s === 'verified') {
+          return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-xs font-medium border-[var(--success)]/35 bg-[var(--success)]/10 text-[var(--success)] whitespace-nowrap">${icon('shield-check', 'w-3.5 h-3.5')}Food Verified</span>`;
+        }
+        if (s === 'flagged') {
+          return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-xs font-medium border-[var(--error)]/35 bg-[var(--error)]/10 text-[var(--error)] whitespace-nowrap">${icon('alert', 'w-3.5 h-3.5')}Flagged</span>`;
+        }
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-xs font-medium border-[var(--warning)]/40 bg-[var(--warning)]/10 text-[var(--warning)] whitespace-nowrap">${icon('clock', 'w-3.5 h-3.5')}Awaiting NGO Check</span>`;
+      }
+
+      function donationStatusBadge(status) {
+        if (status === 'completed') {
+          return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border text-xs font-semibold border-[var(--success)]/40 bg-[var(--success)]/15 text-[var(--success)] whitespace-nowrap">Completed</span>`;
+        }
+        if (status === 'accepted') {
+          return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border text-xs font-semibold border-[var(--link)]/40 bg-[var(--link)]/15 text-[var(--link)] whitespace-nowrap">Accepted</span>`;
+        }
+        if (status === 'flagged') {
+          return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border text-xs font-semibold border-[var(--error)]/40 bg-[var(--error)]/15 text-[var(--error)] whitespace-nowrap">Flagged</span>`;
+        }
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border text-xs font-semibold border-[var(--warning)]/45 bg-[var(--warning)]/15 text-[var(--warning)] whitespace-nowrap">Pending</span>`;
+      }
+
+      function icon(name, cls = 'w-4 h-4') {
+        const paths = {
+          'heart-hand': '<path d="M12 21s-6.5-4.35-9-8.5C1.35 9.7 2.4 6 5.9 5.1c2-.5 4 .3 5.1 1.9h2c1.1-1.6 3.1-2.4 5.1-1.9 3.5.9 4.55 4.6 2.9 7.4C18.5 16.65 12 21 12 21z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" fill="none"/>',
+          'bowl': '<path d="M4 11h16a8 8 0 0 1-16 0z" stroke="currentColor" stroke-width="1.75" fill="none"/><path d="M8 7c0-1.5 1-2 1-3M12 7c0-1.5 1-2 1-3M16 7c0-1.5 1-2 1-3" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/><path d="M7 20h10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>',
+          'truck': '<path d="M3 6h11v10H3zM14 9h4l3 3v4h-7V9z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" fill="none"/><circle cx="7.5" cy="17.5" r="1.5" stroke="currentColor" stroke-width="1.75" fill="none"/><circle cx="17.5" cy="17.5" r="1.5" stroke="currentColor" stroke-width="1.75" fill="none"/>',
+          'shield-check': '<path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" fill="none"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+          'check-circle': '<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.75" fill="none"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+          'x-circle': '<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.75" fill="none"/><path d="M9.5 9.5l5 5M14.5 9.5l-5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>',
+          'clock': '<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.75" fill="none"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>',
+          'alert': '<path d="M12 4l9 16H3L12 4z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" fill="none"/><path d="M12 10v4M12 17h.01" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>',
+          'search': '<circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.75" fill="none"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>',
+          'map-pin': '<path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z" stroke="currentColor" stroke-width="1.75" fill="none"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.75" fill="none"/>',
+          'phone': '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2C10.3 21 3 13.7 3 6a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" fill="none"/>',
+          'users': '<circle cx="9" cy="8" r="3.5" stroke="currentColor" stroke-width="1.75" fill="none"/><path d="M2.5 19c.6-3.3 3.3-5.5 6.5-5.5s5.9 2.2 6.5 5.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" fill="none"/><path d="M16 5.5a3 3 0 0 1 0 5.5M18 14c1.9.6 3.1 2.2 3.5 4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" fill="none"/>',
+          'plus': '<path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
+          'x': '<path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
+          'logout': '<path d="M10 17l5-5-5-5M15 12H3M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+          'switch': '<path d="M7 7h12l-3-3M17 17H5l3 3" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+          'reset': '<path d="M4 12a8 8 0 1 0 2.3-5.6L4 8.7V4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+          'building': '<path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 9h4a1 1 0 0 1 1 1v11M3 21h18M8 8h2M8 12h2M8 16h2" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" fill="none"/>',
+          'doc': '<path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.75" fill="none"/><path d="M14 3v5h5M9 13h6M9 17h4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>',
+          'arrow-right': '<path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+          'chevron-down': '<path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
+        };
+        return `<svg class="${cls} shrink-0" viewBox="0 0 24 24" aria-hidden="true">${paths[name] || ''}</svg>`;
+      }
+
+      function toast(message, type = 'success') {
+        const root = document.getElementById('toast-root');
+        const el = document.createElement('div');
+        const tone =
+          type === 'error'
+            ? 'border-[var(--error)]/40 bg-[var(--card)] text-[var(--error)]'
+            : type === 'warning'
+            ? 'border-[var(--warning)]/40 bg-[var(--card)] text-[var(--warning)]'
+            : 'border-[var(--success)]/40 bg-[var(--card)] text-[var(--success)]';
+        el.className = `pointer-events-auto fade-in flex items-start gap-2.5 px-3.5 py-2.5 rounded-xl border shadow-lg text-sm ${tone}`;
+        el.innerHTML = `${icon(type === 'error' ? 'x-circle' : type === 'warning' ? 'alert' : 'check-circle', 'w-4 h-4 mt-0.5')}
+                        <span class="text-[var(--foreground)] flex-1 leading-snug">${esc(message)}</span>`;
+        root.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => el.remove(), 250);
+        }, 3200);
+      }
+
+      function closeModal() {
+        document.getElementById('modal-root').innerHTML = '';
+      }
+
+      function showModal(title, subtitle, bodyHtml, maxWidth = 'max-w-xl') {
+        const root = document.getElementById('modal-root');
+        root.innerHTML = `
+          <div id="modal-backdrop" class="fixed inset-0 z-40 bg-black/55 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+            <div class="fade-in bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] rounded-t-2xl sm:rounded-2xl shadow-2xl w-full ${maxWidth} max-h-[90vh] flex flex-col overflow-hidden" role="dialog" aria-modal="true">
+              <div class="flex items-start justify-between gap-3 px-5 py-4 border-b border-[var(--border)]">
+                <div class="min-w-0">
+                  <h2 class="text-base font-semibold leading-snug">${esc(title)}</h2>
+                  ${subtitle ? `<p class="text-xs text-[var(--muted-foreground)] mt-0.5">${esc(subtitle)}</p>` : ''}
+                </div>
+                <button type="button" data-action="close-modal" class="p-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)] transition" aria-label="Close">
+                  ${icon('x', 'w-4 h-4')}
+                </button>
+              </div>
+              <div class="p-5 overflow-y-auto flex-1">${bodyHtml}</div>
+            </div>
+          </div>`;
+        document.getElementById('modal-backdrop').addEventListener('click', (e) => {
+          if (e.target.id === 'modal-backdrop') closeModal();
+        });
+      }
+
+      function counts() {
+        const awaitingVerify = db.donations.filter((d) => (d.foodVerification?.status || 'awaiting') === 'awaiting').length;
+        const pending = db.donations.filter((d) => d.status === 'pending').length;
+        const accepted = db.donations.filter((d) => d.status === 'accepted').length;
+        const completed = db.donations.filter((d) => d.status === 'completed').length;
+        const flagged = db.donations.filter((d) => d.status === 'flagged' || d.foodVerification?.status === 'flagged').length;
+        const pendingProfiles = db.users.filter((u) => u.role !== 'admin' && u.status === 'pending').length;
+        const verifiedProfiles = db.users.filter((u) => u.role !== 'admin' && u.status === 'verified').length;
+        const totalMeals = db.donations
+          .filter((d) => d.status === 'completed' || d.status === 'accepted')
+          .reduce((sum, d) => sum + Number(d.quantity || 0), 0);
+        return { awaitingVerify, pending, accepted, completed, flagged, pendingProfiles, verifiedProfiles, totalMeals };
+      }
+
+      // ========================
+      // RENDER: AUTH SCREEN
+      // ========================
+      function renderAuth() {
+        const c = counts();
+        const verifiedNgos = getNgos().filter((n) => n.status === 'verified').length;
+        const activeVols = db.users.filter((u) => u.role === 'volunteer' && u.status === 'verified').length;
+
+        const demoAccounts = [
+          { label: 'Food Donor', role: 'donor', email: 'donor@foodbridge.org', pass: 'donor123', desc: 'List NGOs, post food & track' },
+          { label: 'Volunteer', role: 'volunteer', email: 'volunteer@foodbridge.org', pass: 'volunteer123', desc: 'Donate, claim & complete pickups' },
+          { label: 'NGO Partner', role: 'ngo', email: 'ngo@foodbridge.org', pass: 'ngo123', desc: 'Verify available food & accept' },
+          { label: 'Admin', role: 'admin', email: 'admin@foodbridge.org', pass: 'admin123', desc: 'Verify user profiles & monitor' }
+        ];
+
+        return `
+          <div class="min-h-screen flex flex-col lg:flex-row bg-[var(--background)]">
+            <!-- Left overview panel -->
+            <div class="lg:w-[46%] xl:w-[44%] border-b lg:border-b-0 lg:border-r border-[var(--border)] bg-[var(--card)] p-6 sm:p-10 flex flex-col justify-between gap-8">
+              <div>
+                <div class="flex items-center gap-2.5 mb-8">
+                  <div class="w-9 h-9 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shadow-sm">
+                    ${icon('heart-hand', 'w-5 h-5')}
+                  </div>
+                  <div>
+                    <div class="text-base font-bold tracking-tight leading-none">Food Bridge</div>
+                    <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Community Food Rescue Network</div>
+                  </div>
+                </div>
+
+                <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-tight max-w-md">
+                  Connect surplus meals with verified NGOs and local volunteers.
+                </h1>
+                <p class="text-sm text-[var(--muted-foreground)] mt-3 max-w-md leading-relaxed">
+                  One workspace for food donors to browse verified NGOs and submit donations, NGOs to verify food safety, volunteers to deliver pickups, and admins to verify every member profile.
+                </p>
+
+                <div class="grid grid-cols-3 gap-3 mt-7 max-w-md">
+                  <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
+                    <div class="text-lg font-bold tabular-nums">${c.totalMeals}+</div>
+                    <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Units Moved</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
+                    <div class="text-lg font-bold tabular-nums">${verifiedNgos}</div>
+                    <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Verified NGOs</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
+                    <div class="text-lg font-bold tabular-nums">${activeVols}</div>
+                    <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Volunteers</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-3 pt-4 border-t border-[var(--card-border)] max-w-md">
+                <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">How it works</div>
+                <div class="flex items-start gap-3 text-sm">
+                  <span class="w-6 h-6 rounded-full bg-[var(--primary)]/15 text-[var(--primary)] text-xs font-bold flex items-center justify-center shrink-0">1</span>
+                  <div><span class="font-medium">Donate Food:</span> Pick a verified NGO from the directory and post meal details.</div>
+                </div>
+                <div class="flex items-start gap-3 text-sm">
+                  <span class="w-6 h-6 rounded-full bg-[var(--success)]/15 text-[var(--success)] text-xs font-bold flex items-center justify-center shrink-0">2</span>
+                  <div><span class="font-medium">Verify Available Food:</span> NGOs inspect safety checks before accepting.</div>
+                </div>
+                <div class="flex items-start gap-3 text-sm">
+                  <span class="w-6 h-6 rounded-full bg-[var(--link)]/15 text-[var(--link)] text-xs font-bold flex items-center justify-center shrink-0">3</span>
+                  <div><span class="font-medium">Track & Verify Profiles:</span> Live Pending → Accepted → Completed status plus Admin profile checks.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right login / register panel -->
+            <div class="flex-1 p-5 sm:p-10 flex items-center justify-center">
+              <div class="w-full max-w-md space-y-5">
+                <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 shadow-sm">
+                  <div class="grid grid-cols-2 p-1 rounded-xl bg-[var(--content)] border border-[var(--card-border)] mb-5">
+                    <button type="button" data-action="auth-tab" data-tab="login"
+                      class="py-2 text-xs sm:text-sm font-medium rounded-lg transition ${ui.authTab === 'login' ? 'bg-[var(--card)] text-[var(--foreground)] shadow-sm' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">
+                      Sign In
+                    </button>
+                    <button type="button" data-action="auth-tab" data-tab="register"
+                      class="py-2 text-xs sm:text-sm font-medium rounded-lg transition ${ui.authTab === 'register' ? 'bg-[var(--card)] text-[var(--foreground)] shadow-sm' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">
+                      Create Account
+                    </button>
+                  </div>
+
+                  ${ui.authError ? `
+                    <div class="mb-4 px-3 py-2.5 rounded-lg border border-[var(--error)]/40 bg-[var(--error)]/10 text-[var(--error)] text-xs flex items-center gap-2">
+                      ${icon('alert', 'w-4 h-4')}
+                      <span>${esc(ui.authError)}</span>
+                    </div>` : ''}
+
+                  ${ui.authTab === 'login' ? `
+                    <form id="login-form" class="space-y-4">
+                      <div>
+                        <label class="block text-xs font-medium text-[var(--muted-foreground)] mb-1.5" for="login-email">Email Address</label>
+                        <input id="login-email" name="email" type="email" required placeholder="donor@foodbridge.org"
+                          class="w-full px-3 py-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/40" />
+                      </div>
+                      <div>
+                        <label class="block text-xs font-medium text-[var(--muted-foreground)] mb-1.5" for="login-password">Password</label>
+                        <input id="login-password" name="password" type="password" required placeholder="Enter password"
+                          class="w-full px-3 py-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/40" />
+                      </div>
+                      <button type="submit"
+                        class="w-full py-2.5 px-4 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold hover:opacity-90 transition cursor-pointer">
+                        Sign In to Food Bridge
+                      </button>
+                    </form>
+                  ` : `
+                    <form id="register-form" class="space-y-3.5">
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                          <label class="block text-xs font-medium text-[var(--muted-foreground)] mb-1" for="reg-name">Full Name</label>
+                          <input id="reg-name" name="name" type="text" required placeholder="e.g. Aarti Rao"
+                            class="w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/40" />
+                        </div>
+                        <div>
+                          <label class="block text-xs font-medium text-[var(--muted-foreground)] mb-1" for="reg-role">Account Role</label>
+                          <select id="reg-role" name="role"
+                            class="w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/40">
+                            <option value="donor">Food Donor</option>
+                            <option value="volunteer">Volunteer</option>
+                            <option value="ngo">NGO Partner</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                          <label class="block text-xs font-medium text-[var(--muted-foreground)] mb-1" for="reg-org">Organization / Group</label>
+                          <input id="reg-org" name="organization" type="text" placeholder="Kitchen / NGO / Independent"
+                            class="w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/40" />
+                        </div>
+                        <div>
+                          <label class="block text-xs font-medium text-[var(--muted-foreground)] mb-1" for="reg-city">City</label>
+                          <input id="reg-city" name="city" type="text" required placeholder="Bengaluru"
+                            class="w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/40" />
+                        </div>
+                      </div>
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                          <label class="block text-xs font-medium text-[var(--muted-foreground)] mb-1" for="reg-phone">Phone</label>
+                          <input id="reg-phone" name="phone" type="tel" required placeholder="+91 98XXX XXXXX"
+                            class="w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/40" />
+                        </div>
+                        <div>
+                          <label class="block text-xs font-medium text-[var(--muted-foreground)] mb-1" for="reg-doc">ID / License Ref #</label>
+                          <input id="reg-doc" name="docNumber" type="text" required placeholder="FSSAI / 80G / Gov ID"
+                            class="w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/40" />
+                        </div>
+                      </div>
+                      <div>
+                        <label class="block text-xs font-medium text-[var(--muted-foreground)] mb-1" for="reg-email">Email Address</label>
+                        <input id="reg-email" name="email" type="email" required placeholder="you@example.org"
+                          class="w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/40" />
+                      </div>
+                      <div>
+                        <label class="block text-xs font-medium text-[var(--muted-foreground)] mb-1" for="reg-password">Password</label>
+                        <input id="reg-password" name="password" type="password" required minlength="4" placeholder="Create password (min 4 chars)"
+                          class="w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/40" />
+                      </div>
+                      <p class="text-xs text-[var(--muted-foreground)] bg-[var(--content)] border border-[var(--card-border)] rounded-lg px-3 py-2">
+                        New profiles start as <strong>Pending Verification</strong> until approved in the Admin Dashboard.
+                      </p>
+                      <button type="submit"
+                        class="w-full py-2.5 px-4 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold hover:opacity-90 transition cursor-pointer">
+                        Register & Sign In
+                      </button>
+                    </form>
+                  `}
+                </div>
+
+                <!-- Demo login credentials -->
+                <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5">
+                  <div class="flex items-center justify-between mb-3">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Quick Login Credentials</div>
+                    <span class="text-xs text-[var(--muted-foreground)]">Click any role</span>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    ${demoAccounts.map((acc) => `
+                      <button type="button" data-action="quick-login" data-email="${acc.email}" data-pass="${acc.pass}"
+                        class="text-left p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)] hover:border-[var(--primary)]/60 transition cursor-pointer group">
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="text-xs font-semibold group-hover:text-[var(--primary)] transition">${esc(acc.label)}</span>
+                          ${icon('arrow-right', 'w-3.5 h-3.5 text-[var(--muted-foreground)] group-hover:text-[var(--primary)] transition')}
+                        </div>
+                        <div class="text-xs text-[var(--muted-foreground)] mt-1 truncate font-mono">${esc(acc.email)}</div>
+                        <div class="text-xs text-[var(--muted-foreground)] font-mono">Pass: <span class="text-[var(--foreground)]">${esc(acc.pass)}</span></div>
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      // ========================
+      // RENDER: APP HEADER
+      // ========================
+      function renderHeader(user) {
+        const c = counts();
+        const navItems = [
+          { id: 'donate', label: 'Donate Food', iconName: 'heart-hand', badge: getNgos().length, tone: 'bg-[var(--content)] text-[var(--muted-foreground)]' },
+          { id: 'available', label: 'View Available Food', iconName: 'bowl', badge: c.awaitingVerify || null, tone: 'bg-[var(--warning)]/20 text-[var(--warning)]' },
+          { id: 'tracking', label: 'Donation Tracking', iconName: 'truck', badge: (c.pending + c.accepted) || null, tone: 'bg-[var(--link)]/20 text-[var(--link)]' },
+          { id: 'admin', label: 'Admin Dashboard', iconName: 'shield-check', badge: c.pendingProfiles || null, tone: 'bg-[var(--error)]/15 text-[var(--error)]' }
+        ];
+
+        const btnClass = (active) =>
+          active
+            ? 'bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm'
+            : 'text-[var(--foreground)] hover:bg-[var(--content)] border border-transparent hover:border-[var(--border)]';
+
+        return `
+          <header class="sticky top-0 z-30 bg-[var(--card)]/95 backdrop-blur border-b border-[var(--border)]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+              <div class="h-16 flex items-center justify-between gap-3">
+                <!-- Brand -->
+                <button type="button" data-action="nav" data-view="donate" class="flex items-center gap-2.5 shrink-0 cursor-pointer">
+                  <div class="w-8 h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center">
+                    ${icon('heart-hand', 'w-4 h-4')}
+                  </div>
+                  <div class="text-left">
+                    <div class="text-sm font-bold tracking-tight leading-none">Food Bridge</div>
+                    <div class="hidden sm:block text-xs text-[var(--muted-foreground)] leading-none mt-1">Food & NGO Hub</div>
+                  </div>
+                </button>
+
+                <!-- Desktop nav buttons -->
+                <nav class="hidden lg:flex items-center gap-1.5" aria-label="Primary">
+                  ${navItems.map((item) => {
+                    const active = ui.view === item.id;
+                    return `
+                      <button type="button" data-action="nav" data-view="${item.id}"
+                        class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer ${btnClass(active)}">
+                        ${icon(item.iconName, 'w-4 h-4')}
+                        <span>${esc(item.label)}</span>
+                        ${item.badge !== null ? `<span class="px-1.5 py-0.5 rounded-full text-xs leading-none font-bold tabular-nums ${active ? 'bg-black/20 text-[var(--primary-foreground)]' : item.tone}">${item.badge}</span>` : ''}
+                      </button>`;
+                  }).join('')}
+                </nav>
+
+                <!-- Account menu -->
+                <div class="relative shrink-0">
+                  <button type="button" data-action="toggle-menu"
+                    class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)]/50 transition cursor-pointer">
+                    <div class="w-7 h-7 rounded-full bg-[var(--primary)]/15 text-[var(--primary)] text-xs font-bold flex items-center justify-center">
+                      ${esc(initials(user.name))}
+                    </div>
+                    <div class="hidden sm:block text-left leading-tight">
+                      <div class="text-xs font-semibold flex items-center gap-1">
+                        <span>${esc(user.name)}</span>
+                        ${user.status === 'verified' ? icon('check-circle', 'w-3.5 h-3.5 text-[var(--success)]') : `<span class="w-2 h-2 rounded-full bg-[var(--warning)]" title="Pending verification"></span>`}
+                      </div>
+                      <div class="text-xs text-[var(--muted-foreground)] capitalize">${esc(user.role === 'ngo' ? 'NGO Partner' : user.role)}</div>
+                    </div>
+                    ${icon('chevron-down', 'w-3.5 h-3.5 text-[var(--muted-foreground)]')}
+                  </button>
+
+                  ${ui.menuOpen ? `
+                    <div class="absolute right-0 mt-2 w-64 bg-[var(--card)] border border-[var(--border)] rounded-2xl shadow-xl p-2 z-50 fade-in">
+                      <div class="px-3 py-2 border-b border-[var(--card-border)] mb-1">
+                        <div class="text-xs font-semibold">${esc(user.name)}</div>
+                        <div class="text-xs text-[var(--muted-foreground)] truncate">${esc(user.email)}</div>
+                        <div class="mt-1.5 flex items-center gap-1.5 flex-wrap">
+                          ${roleBadge(user.role)}
+                          ${profileStatusBadge(user.status)}
+                        </div>
+                      </div>
+                      <button type="button" data-action="open-my-profile" class="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs hover:bg-[var(--content)] transition text-left cursor-pointer">
+                        ${icon('users', 'w-4 h-4 text-[var(--muted-foreground)]')} My Profile & Verification
+                      </button>
+                      <div class="px-3 pt-2 pb-1 text-xs font-semibold text-[var(--muted-foreground)]">Quick Switch Role</div>
+                      ${[
+                        ['donor@foodbridge.org', 'donor123', 'Donor (Rohan)'],
+                        ['volunteer@foodbridge.org', 'volunteer123', 'Volunteer (Priya)'],
+                        ['ngo@foodbridge.org', 'ngo123', 'NGO (Annapurna)'],
+                        ['admin@foodbridge.org', 'admin123', 'Admin (Vikram)']
+                      ].map(([em, pw, lbl]) => `
+                        <button type="button" data-action="quick-login" data-email="${em}" data-pass="${pw}"
+                          class="w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-xs hover:bg-[var(--content)] transition text-left cursor-pointer ${user.email === em ? 'font-semibold text-[var(--primary)]' : ''}">
+                          <span class="flex items-center gap-2">${icon('switch', 'w-3.5 h-3.5 text-[var(--muted-foreground)]')} ${esc(lbl)}</span>
+                          ${user.email === em ? icon('check-circle', 'w-3.5 h-3.5 text-[var(--primary)]') : ''}
+                        </button>
+                      `).join('')}
+                      <div class="border-t border-[var(--card-border)] mt-1 pt-1">
+                        <button type="button" data-action="reset-data" class="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs hover:bg-[var(--content)] transition text-left cursor-pointer">
+                          ${icon('reset', 'w-4 h-4 text-[var(--muted-foreground)]')} Reset Sample Data
+                        </button>
+                        <button type="button" data-action="logout" class="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs text-[var(--error)] hover:bg-[var(--error)]/10 transition text-left cursor-pointer">
+                          ${icon('logout', 'w-4 h-4')} Sign Out
+                        </button>
+                      </div>
+                    </div>
+                  ` : ''}
+                </div>
+              </div>
+
+              <!-- Mobile scrollable nav strip -->
+              <nav class="lg:hidden flex items-center gap-1.5 overflow-x-auto tab-strip pb-2.5 -mx-1 px-1" aria-label="Mobile Navigation">
+                ${navItems.map((item) => {
+                  const active = ui.view === item.id;
+                  return `
+                    <button type="button" data-action="nav" data-view="${item.id}"
+                      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition shrink-0 cursor-pointer ${btnClass(active)}">
+                      ${icon(item.iconName, 'w-3.5 h-3.5')}
+                      <span>${esc(item.label)}</span>
+                      ${item.badge !== null ? `<span class="px-1.5 py-0.5 rounded-full text-xs leading-none font-bold tabular-nums ${active ? 'bg-black/20 text-[var(--primary-foreground)]' : item.tone}">${item.badge}</span>` : ''}
+                    </button>`;
+                }).join('')}
+              </nav>
+            </div>
+          </header>`;
+      }
+
+      function renderVerificationBanner(user) {
+        if (user.role === 'admin' || user.status === 'verified') return '';
+        const isRej = user.status === 'rejected';
+        return `
+          <div class="mb-5 px-4 py-3 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs ${isRej ? 'border-[var(--error)]/40 bg-[var(--error)]/10' : 'border-[var(--warning)]/40 bg-[var(--warning)]/10'}">
+            <div class="flex items-start gap-2.5">
+              ${icon(isRej ? 'x-circle' : 'clock', `w-4 h-4 mt-0.5 ${isRej ? 'text-[var(--error)]' : 'text-[var(--warning)]'}`)}
+              <div>
+                <span class="font-semibold">${isRej ? 'Profile verification rejected.' : 'Your profile is pending Admin verification.'}</span>
+                <span class="text-[var(--muted-foreground)] ml-1">${isRej ? esc(user.notes || 'Please contact admin to update your document.') : 'An administrator can review your submitted ID in the Admin Dashboard.'}</span>
+              </div>
+            </div>
+            <button type="button" data-action="quick-login" data-email="admin@foodbridge.org" data-pass="admin123"
+              class="self-start sm:self-center px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] font-medium hover:border-[var(--primary)] transition shrink-0 cursor-pointer">
+              Switch to Admin
+            </button>
+          </div>`;
+      }
+
+      // ========================
+      // VIEW 1: DONATE FOOD (NGO DIRECTORY)
+      // ========================
+      function renderDonateView(user) {
+        const ngos = getNgos();
+        const q = ui.ngoSearch.trim().toLowerCase();
+        const filtered = ngos.filter((ngo) => {
+          const info = ngo.ngoInfo || {};
+          if (ui.ngoFilter === 'verified' && ngo.status !== 'verified') return false;
+          if ((ui.ngoFilter === 'Cooked Meals' || ui.ngoFilter === 'Dry Rations') && !(info.acceptedFood || []).includes(ui.ngoFilter)) return false;
+          if (!q) return true;
+          const hay = `${ngo.organization} ${ngo.name} ${ngo.city} ${ngo.address} ${(info.acceptedFood || []).join(' ')}`.toLowerCase();
+          return hay.includes(q);
+        });
+
+        return `
+          <section class="space-y-5 fade-in">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div>
+                <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Donate Food</h1>
+                <p class="text-sm text-[var(--muted-foreground)] mt-1">
+                  Browse registered NGO details below and choose a partner organization to donate surplus food.
+                </p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" data-action="open-donate-modal" data-ngo-id=""
+                  class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold hover:opacity-90 transition cursor-pointer">
+                  ${icon('plus', 'w-4 h-4')}
+                  <span>Donate Food Now</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Compact filters -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3">
+              <div class="relative flex-1 max-w-md">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]">${icon('search', 'w-4 h-4')}</span>
+                <input id="ngo-search-input" type="text" value="${esc(ui.ngoSearch)}" placeholder="Search NGOs by name, city, or food type..."
+                  class="w-full pl-9 pr-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--card-border)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/40" />
+              </div>
+              <div class="flex items-center gap-1.5 overflow-x-auto tab-strip">
+                ${[
+                  ['all', `All NGOs (${ngos.length})`],
+                  ['verified', 'Verified Only'],
+                  ['Cooked Meals', 'Cooked Meals'],
+                  ['Dry Rations', 'Dry Rations']
+                ].map(([val, lbl]) => `
+                  <button type="button" data-action="ngo-filter" data-filter="${val}"
+                    class="px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap border transition cursor-pointer ${ui.ngoFilter === val ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--card-border)] hover:text-[var(--foreground)]'}">
+                    ${esc(lbl)}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- NGO Directory Grid -->
+            ${filtered.length === 0 ? `
+              <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-10 text-center">
+                <p class="text-sm text-[var(--muted-foreground)]">No NGOs match your search filter.</p>
+                <button type="button" data-action="clear-ngo-filters" class="mt-3 px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--content)] cursor-pointer">Clear Filters</button>
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                ${filtered.map((ngo) => {
+                  const info = ngo.ngoInfo || { hours: '9:00 AM – 8:00 PM', dailyCapacity: 150, currentNeed: 40, distanceKm: 3.5, acceptedFood: ['Cooked Meals', 'Dry Rations'] };
+                  const donationCount = db.donations.filter((d) => d.ngoId === ngo.id).length;
+                  return `
+                    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[var(--primary)]/45 transition">
+                      <div class="space-y-3">
+                        <div class="flex items-start justify-between gap-3">
+                          <div class="flex items-start gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-xl bg-[var(--success)]/12 text-[var(--success)] flex items-center justify-center shrink-0">
+                              ${icon('building', 'w-5 h-5')}
+                            </div>
+                            <div class="min-w-0">
+                              <h2 class="text-base font-semibold leading-snug truncate">${esc(ngo.organization)}</h2>
+                              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Contact: ${esc(ngo.name)} · Reg: <span class="font-mono">${esc(ngo.docNumber)}</span></div>
+                            </div>
+                          </div>
+                          ${profileStatusBadge(ngo.status)}
+                        </div>
+
+                        <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${esc(ngo.bio)}</p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[var(--muted-foreground)] pt-1">
+                          <div class="flex items-start gap-1.5">
+                            ${icon('map-pin', 'w-3.5 h-3.5 mt-0.5 text-[var(--primary)]')}
+                            <span>${esc(ngo.address)}</span>
+                          </div>
+                          <div class="flex items-center gap-1.5">
+                            ${icon('phone', 'w-3.5 h-3.5 text-[var(--primary)]')}
+                            <span class="font-mono">${esc(ngo.phone)}</span>
+                          </div>
+                          <div class="flex items-center gap-1.5">
+                            ${icon('clock', 'w-3.5 h-3.5 text-[var(--muted-foreground)]')}
+                            <span>${esc(info.hours)}</span>
+                          </div>
+                          <div class="flex items-center gap-1.5">
+                            ${icon('bowl', 'w-3.5 h-3.5 text-[var(--success)]')}
+                            <span class="tabular-nums">Needs ~${info.currentNeed} meals today (${info.distanceKm} km)</span>
+                          </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-1.5 pt-1">
+                          ${(info.acceptedFood || []).map((cat) => `
+                            <span class="px-2 py-0.5 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-xs text-[var(--muted-foreground)]">${esc(cat)}</span>
+                          `).join('')}
+                        </div>
+                      </div>
+
+                      <div class="pt-3 border-t border-[var(--card-border)] flex flex-wrap items-center justify-between gap-2">
+                        <div class="text-xs text-[var(--muted-foreground)] tabular-nums">
+                          Capacity: <span class="font-semibold text-[var(--foreground)]">${info.dailyCapacity}/day</span> · ${donationCount} donations logged
+                        </div>
+                        <div class="flex items-center gap-2">
+                          <button type="button" data-action="view-ngo-detail" data-ngo-id="${ngo.id}"
+                            class="px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--content)] transition cursor-pointer">
+                            Details
+                          </button>
+                          <button type="button" data-action="open-donate-modal" data-ngo-id="${ngo.id}"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition cursor-pointer">
+                            ${icon('heart-hand', 'w-3.5 h-3.5')}
+                            <span>Donate Here</span>
+                          </button>
+                        </div>
+                      </div>
+                    </article>`;
+                }).join('')}
+              </div>
+            `}
+          </section>`;
+      }
+
+      // ========================
+      // VIEW 2: VIEW AVAILABLE FOOD (NGO VERIFICATION)
+      // ========================
+      function renderAvailableView(user) {
+        const c = counts();
+        const isNgo = user.role === 'ngo';
+        const isVol = user.role === 'volunteer';
+        const isAdmin = user.role === 'admin';
+        const q = ui.foodSearch.trim().toLowerCase();
+
+        const filtered = db.donations.filter((d) => {
+          const fvStatus = d.foodVerification?.status || 'awaiting';
+          if (ui.foodVerifyFilter !== 'all' && fvStatus !== ui.foodVerifyFilter) return false;
+          if (ui.foodCategoryFilter !== 'all' && d.category !== ui.foodCategoryFilter) return false;
+          if (!q) return true;
+          const donor = getUserById(d.donorId);
+          const ngo = getUserById(d.ngoId);
+          const hay = `${d.id} ${d.title} ${d.category} ${d.pickupAddress} ${donor?.name || ''} ${donor?.organization || ''} ${ngo?.organization || ''}`.toLowerCase();
+          return hay.includes(q);
+        });
+
+        return `
+          <section class="space-y-5 fade-in">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div>
+                <h1 class="text-xl sm:text-2xl font-bold tracking-tight">View Available Food</h1>
+                <p class="text-sm text-[var(--muted-foreground)] mt-1">
+                  Inspect surplus food listings. NGOs verify safety and quality before accepting pickup or drop-off.
+                </p>
+              </div>
+              <button type="button" data-action="nav" data-view="tracking"
+                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-semibold hover:bg-[var(--content)] transition self-start sm:self-auto cursor-pointer">
+                ${icon('truck', 'w-4 h-4')}
+                <span>Open Donation Tracking</span>
+              </button>
+            </div>
+
+            <!-- Role contextual strip -->
+            <div class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+              <div class="flex items-start sm:items-center gap-2.5">
+                ${icon(isNgo || isAdmin ? 'shield-check' : isVol ? 'truck' : 'bowl', `w-4 h-4 mt-0.5 sm:mt-0 ${isNgo ? 'text-[var(--success)]' : 'text-[var(--primary)]'}`)}
+                <span>
+                  ${isNgo
+                    ? `<strong>NGO Verification Mode Active:</strong> ${c.awaitingVerify} listing(s) awaiting food safety verification.`
+                    : isAdmin
+                    ? `<strong>Admin Oversight Mode:</strong> You can inspect or verify food listings alongside NGOs.`
+                    : isVol
+                    ? `<strong>Volunteer Mode:</strong> Claim verified or pending pickups to deliver food to NGOs.`
+                    : `Viewing as <strong>Food Donor</strong>. Log in as an NGO partner to verify food safety checklists.`}
+                </span>
+              </div>
+              ${!isNgo && !isAdmin ? `
+                <button type="button" data-action="quick-login" data-email="ngo@foodbridge.org" data-pass="ngo123"
+                  class="self-start sm:self-center px-3 py-1.5 rounded-lg border border-[var(--success)]/40 bg-[var(--success)]/10 text-[var(--success)] font-semibold hover:opacity-85 transition shrink-0 cursor-pointer">
+                  Switch to NGO to Verify
+                </button>` : ''}
+            </div>
+
+            <!-- Filter strip -->
+            <div class="flex flex-col md:flex-row md:items-center gap-3 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3">
+              <div class="relative flex-1">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]">${icon('search', 'w-4 h-4')}</span>
+                <input id="food-search-input" type="text" value="${esc(ui.foodSearch)}" placeholder="Search food, donor, NGO, or ID..."
+                  class="w-full pl-9 pr-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--card-border)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/40" />
+              </div>
+              <div class="flex items-center gap-2 overflow-x-auto tab-strip">
+                ${[
+                  ['all', 'All'],
+                  ['awaiting', `Awaiting Check (${c.awaitingVerify})`],
+                  ['verified', 'Verified'],
+                  ['flagged', 'Flagged']
+                ].map(([val, lbl]) => `
+                  <button type="button" data-action="food-verify-filter" data-filter="${val}"
+                    class="px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap border transition cursor-pointer ${ui.foodVerifyFilter === val ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--card-border)] hover:text-[var(--foreground)]'}">
+                    ${esc(lbl)}
+                  </button>
+                `).join('')}
+                <select id="food-category-select" class="px-2.5 py-1.5 rounded-lg text-xs bg-[var(--content)] border border-[var(--card-border)] text-[var(--foreground)]">
+                  <option value="all" ${ui.foodCategoryFilter === 'all' ? 'selected' : ''}>All Categories</option>
+                  ${CATEGORIES.map((cat) => `<option value="${esc(cat)}" ${ui.foodCategoryFilter === cat ? 'selected' : ''}>${esc(cat)}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+
+            <!-- Food Cards -->
+            ${filtered.length === 0 ? `
+              <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-10 text-center text-sm text-[var(--muted-foreground)]">
+                No food listings match the current filters.
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                ${filtered.map((d) => {
+                  const donor = getUserById(d.donorId);
+                  const ngo = getUserById(d.ngoId);
+                  const vol = getUserById(d.volunteerId);
+                  const exp = expiryBadge(d.expiresAt);
+                  const fv = d.foodVerification || { status: 'awaiting' };
+                  const canVerify = (isNgo || isAdmin) && fv.status === 'awaiting';
+                  const canAccept = (isNgo || isAdmin) && d.status === 'pending' && fv.status === 'verified';
+                  const canClaim = isVol && !d.volunteerId && (d.status === 'pending' || d.status === 'accepted') && fv.status !== 'flagged';
+                  const canComplete = (isNgo || isAdmin || (isVol && d.volunteerId === user.id)) && d.status === 'accepted';
+
+                  return `
+                    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[var(--primary)]/40 transition">
+                      <div class="space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="text-xs font-mono text-[var(--muted-foreground)]">${esc(d.id)} · ${esc(d.category)}</span>
+                          <span class="px-2 py-0.5 rounded-full border text-xs font-medium whitespace-nowrap ${exp.cls}">${esc(exp.text)}</span>
+                        </div>
+
+                        <div>
+                          <h2 class="text-base font-semibold leading-snug">${esc(d.title)}</h2>
+                          <div class="mt-2 flex flex-wrap items-center gap-1.5">
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-xs font-semibold tabular-nums">${esc(d.quantity)} ${esc(d.unit)}</span>
+                            ${foodVerifyBadge(fv)}
+                            ${donationStatusBadge(d.status)}
+                          </div>
+                        </div>
+
+                        <div class="space-y-1.5 text-xs text-[var(--muted-foreground)] pt-1">
+                          <div class="flex items-center gap-1.5">
+                            ${icon('users', 'w-3.5 h-3.5')}
+                            <span class="truncate">Donor: <strong class="text-[var(--foreground)]">${esc(donor?.organization || donor?.name || 'Unknown')}</strong></span>
+                            ${donor?.status === 'verified' ? icon('check-circle', 'w-3.5 h-3.5 text-[var(--success)]') : ''}
+                          </div>
+                          <div class="flex items-center gap-1.5">
+                            ${icon('building', 'w-3.5 h-3.5')}
+                            <span class="truncate">NGO: <strong class="text-[var(--foreground)]">${esc(ngo?.organization || 'Open Pool')}</strong></span>
+                          </div>
+                          <div class="flex items-start gap-1.5">
+                            ${icon('map-pin', 'w-3.5 h-3.5 mt-0.5')}
+                            <span>${esc(d.pickupAddress)}</span>
+                          </div>
+                          <div class="flex items-center gap-1.5">
+                            ${icon('truck', 'w-3.5 h-3.5')}
+                            <span>${esc(d.handover)}${vol ? ` · Volunteer: <strong class="text-[var(--foreground)]">${esc(vol.name)}</strong>` : d.handover === 'Volunteer Pickup' ? ' · Needs volunteer' : ''}</span>
+                          </div>
+                        </div>
+
+                        ${fv.status === 'verified' && fv.verifiedBy ? `
+                          <div class="text-xs px-3 py-2 rounded-lg bg-[var(--success)]/10 border border-[var(--success)]/25 text-[var(--foreground)]">
+                            <div class="font-medium text-[var(--success)]">Verified by ${esc(fv.verifiedBy)}</div>
+                            ${fv.note ? `<div class="text-[var(--muted-foreground)] mt-0.5">${esc(fv.note)}</div>` : ''}
+                          </div>
+                        ` : fv.status === 'flagged' ? `
+                          <div class="text-xs px-3 py-2 rounded-lg bg-[var(--error)]/10 border border-[var(--error)]/25">
+                            <div class="font-medium text-[var(--error)]">Flagged by ${esc(fv.verifiedBy || 'NGO')}</div>
+                            ${fv.note ? `<div class="text-[var(--muted-foreground)] mt-0.5">${esc(fv.note)}</div>` : ''}
+                          </div>
+                        ` : ''}
+
+                        ${d.notes ? `<p class="text-xs text-[var(--muted-foreground)] line-clamp-2">${esc(d.notes)}</p>` : ''}
+                      </div>
+
+                      <div class="pt-3 border-t border-[var(--card-border)] flex flex-wrap items-center gap-2">
+                        ${canVerify ? `
+                          <button type="button" data-action="open-verify-food-modal" data-id="${d.id}"
+                            class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[var(--success)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition cursor-pointer">
+                            ${icon('shield-check', 'w-3.5 h-3.5')} Verify Food
+                          </button>
+                          <button type="button" data-action="open-flag-food-modal" data-id="${d.id}"
+                            class="px-3 py-2 rounded-lg border border-[var(--error)]/40 text-[var(--error)] text-xs font-medium hover:bg-[var(--error)]/10 transition cursor-pointer">
+                            Flag
+                          </button>
+                        ` : ''}
+                        ${canAccept ? `
+                          <button type="button" data-action="update-donation-status" data-id="${d.id}" data-status="accepted"
+                            class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[var(--link)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition cursor-pointer">
+                            Accept Donation
+                          </button>
+                        ` : ''}
+                        ${canClaim ? `
+                          <button type="button" data-action="claim-pickup" data-id="${d.id}"
+                            class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition cursor-pointer">
+                            ${icon('truck', 'w-3.5 h-3.5')} Claim Pickup
+                          </button>
+                        ` : ''}
+                        ${canComplete ? `
+                          <button type="button" data-action="update-donation-status" data-id="${d.id}" data-status="completed"
+                            class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[var(--success)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition cursor-pointer">
+                            Mark Completed
+                          </button>
+                        ` : ''}
+                        <button type="button" data-action="open-timeline-modal" data-id="${d.id}"
+                          class="px-3 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--content)] transition cursor-pointer">
+                          Track
+                        </button>
+                      </div>
+                    </article>`;
+                }).join('')}
+              </div>
+            `}
+          </section>`;
+      }
+
+      // ========================
+      // VIEW 3: DONATION TRACKING
+      // ========================
+      function renderTrackingView(user) {
+        const c = counts();
+        const isNgo = user.role === 'ngo';
+        const isVol = user.role === 'volunteer';
+        const isAdmin = user.role === 'admin';
+        const q = ui.trackSearch.trim().toLowerCase();
+
+        const filtered = db.donations.filter((d) => {
+          if (ui.trackStatusFilter !== 'all' && d.status !== ui.trackStatusFilter) return false;
+          if (!q) return true;
+          const donor = getUserById(d.donorId);
+          const ngo = getUserById(d.ngoId);
+          const vol = getUserById(d.volunteerId);
+          const hay = `${d.id} ${d.title} ${donor?.name || ''} ${donor?.organization || ''} ${ngo?.organization || ''} ${vol?.name || ''}`.toLowerCase();
+          return hay.includes(q);
+        });
+
+        const statusButtons = [
+          { id: 'all', label: 'All Donations', count: db.donations.length, cls: 'text-[var(--foreground)]' },
+          { id: 'pending', label: 'Pending', count: c.pending, cls: 'text-[var(--warning)]' },
+          { id: 'accepted', label: 'Accepted', count: c.accepted, cls: 'text-[var(--link)]' },
+          { id: 'completed', label: 'Completed', count: c.completed, cls: 'text-[var(--success)]' }
+        ];
+        if (db.donations.some((d) => d.status === 'flagged')) {
+          statusButtons.push({ id: 'flagged', label: 'Flagged', count: db.donations.filter((d) => d.status === 'flagged').length, cls: 'text-[var(--error)]' });
+        }
+
+        function renderStepper(status) {
+          if (status === 'flagged') {
+            return `
+              <div class="flex items-center gap-2 text-xs text-[var(--error)] py-2 px-3 rounded-lg bg-[var(--error)]/10 border border-[var(--error)]/25">
+                ${icon('alert', 'w-4 h-4')}
+                <span>Donation flagged during NGO inspection. View timeline for details.</span>
+              </div>`;
+          }
+          const idx = status === 'completed' ? 2 : status === 'accepted' ? 1 : 0;
+          const steps = ['Pending', 'Accepted', 'Completed'];
+          return `
+            <div class="flex items-center gap-2 w-full">
+              ${steps.map((step, i) => {
+                const done = i < idx;
+                const current = i === idx;
+                const dotCls = done
+                  ? 'bg-[var(--success)] text-[var(--primary-foreground)] border-[var(--success)]'
+                  : current
+                  ? (status === 'completed'
+                      ? 'bg-[var(--success)] text-[var(--primary-foreground)] border-[var(--success)]'
+                      : status === 'accepted'
+                      ? 'bg-[var(--link)] text-[var(--primary-foreground)] border-[var(--link)]'
+                      : 'bg-[var(--warning)] text-[var(--primary-foreground)] border-[var(--warning)]')
+                  : 'bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--border)]';
+                const lineCls = i < idx ? 'bg-[var(--success)]' : 'bg-[var(--border)]';
+                return `
+                  <div class="flex items-center gap-2 ${i < 2 ? 'flex-1' : ''}">
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <span class="w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center ${dotCls}">
+                        ${done || (current && status === 'completed') ? '✓' : i + 1}
+                      </span>
+                      <span class="text-xs font-semibold ${current || done ? 'text-[var(--foreground)]' : 'text-[var(--muted-foreground)]'}">${step}</span>
+                    </div>
+                    ${i < 2 ? `<div class="h-0.5 flex-1 rounded-full ${lineCls}"></div>` : ''}
+                  </div>`;
+              }).join('')}
+            </div>`;
+        }
+
+        return `
+          <section class="space-y-5 fade-in">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div>
+                <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Donation Tracking</h1>
+                <p class="text-sm text-[var(--muted-foreground)] mt-1">
+                  Track every donation across Pending, Accepted, and Completed delivery stages.
+                </p>
+              </div>
+              <div class="relative w-full sm:w-72">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]">${icon('search', 'w-4 h-4')}</span>
+                <input id="track-search-input" type="text" value="${esc(ui.trackSearch)}" placeholder="Search tracking ID, donor, NGO..."
+                  class="w-full pl-9 pr-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/40" />
+              </div>
+            </div>
+
+            <!-- Interactive Status Filter Buttons -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              ${statusButtons.map((sb) => {
+                const active = ui.trackStatusFilter === sb.id;
+                return `
+                  <button type="button" data-action="track-status-filter" data-filter="${sb.id}"
+                    class="text-left p-3.5 rounded-2xl border transition cursor-pointer ${active ? 'bg-[var(--card)] border-[var(--primary)] ring-2 ring-[var(--primary)]/20 shadow-sm' : 'bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)]/40'}">
+                    <div class="text-xs font-medium text-[var(--muted-foreground)]">${esc(sb.label)}</div>
+                    <div class="text-2xl font-bold tabular-nums mt-1 ${sb.cls}">${sb.count}</div>
+                  </button>`;
+              }).join('')}
+            </div>
+
+            <!-- Tracking Cards -->
+            ${filtered.length === 0 ? `
+              <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-10 text-center text-sm text-[var(--muted-foreground)]">
+                No donations in this tracking stage.
+              </div>
+            ` : `
+              <div class="space-y-3">
+                ${filtered.map((d) => {
+                  const donor = getUserById(d.donorId);
+                  const ngo = getUserById(d.ngoId);
+                  const vol = getUserById(d.volunteerId);
+                  const lastEvent = d.timeline[d.timeline.length - 1];
+                  const fv = d.foodVerification || { status: 'awaiting' };
+
+                  return `
+                    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+                      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div class="min-w-0">
+                          <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs font-mono px-2 py-0.5 rounded-md bg-[var(--content)] border border-[var(--card-border)] font-semibold">${esc(d.id)}</span>
+                            <h2 class="text-sm sm:text-base font-semibold">${esc(d.title)}</h2>
+                          </div>
+                          <div class="text-xs text-[var(--muted-foreground)] mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+                            <span>${esc(d.quantity)} ${esc(d.unit)}</span>
+                            <span>·</span>
+                            <span>${esc(donor?.organization || donor?.name || 'Donor')} → ${esc(ngo?.organization || 'NGO')}</span>
+                            ${vol ? `<span>· Volunteer: <strong class="text-[var(--foreground)]">${esc(vol.name)}</strong></span>` : ''}
+                          </div>
+                        </div>
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                          ${foodVerifyBadge(fv)}
+                          ${donationStatusBadge(d.status)}
+                        </div>
+                      </div>
+
+                      <!-- 3-stage Progress Stepper -->
+                      <div class="py-1">${renderStepper(d.status)}</div>
+
+                      <div class="pt-3 border-t border-[var(--card-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="text-xs text-[var(--muted-foreground)]">
+                          Latest: <strong class="text-[var(--foreground)]">${esc(lastEvent?.action || 'Updated')}</strong> · ${relativeTime(lastEvent?.at || d.preparedAt)}
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                          <button type="button" data-action="open-timeline-modal" data-id="${d.id}"
+                            class="px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--content)] transition cursor-pointer">
+                            View Timeline (${d.timeline.length})
+                          </button>
+
+                          ${(isNgo || isAdmin) && d.status === 'pending' && fv.status === 'awaiting' ? `
+                            <button type="button" data-action="open-verify-food-modal" data-id="${d.id}"
+                              class="px-3 py-1.5 rounded-lg bg-[var(--success)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition cursor-pointer">
+                              Verify & Accept
+                            </button>` : ''}
+
+                          ${(isNgo || isAdmin) && d.status === 'pending' && fv.status === 'verified' ? `
+                            <button type="button" data-action="update-donation-status" data-id="${d.id}" data-status="accepted"
+                              class="px-3 py-1.5 rounded-lg bg-[var(--link)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition cursor-pointer">
+                              Mark Accepted
+                            </button>` : ''}
+
+                          ${isVol && !d.volunteerId && (d.status === 'pending' || d.status === 'accepted') && fv.status !== 'flagged' ? `
+                            <button type="button" data-action="claim-pickup" data-id="${d.id}"
+                              class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition cursor-pointer">
+                              Claim Pickup
+                            </button>` : ''}
+
+                          ${(isNgo || isAdmin || (isVol && d.volunteerId === user.id)) && d.status === 'accepted' ? `
+                            <button type="button" data-action="update-donation-status" data-id="${d.id}" data-status="completed"
+                              class="px-3 py-1.5 rounded-lg bg-[var(--success)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition cursor-pointer">
+                              Mark Completed
+                            </button>` : ''}
+
+                          ${isAdmin && d.status === 'completed' ? `
+                            <button type="button" data-action="update-donation-status" data-id="${d.id}" data-status="accepted"
+                              class="px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs hover:bg-[var(--content)] transition cursor-pointer">
+                              Reopen
+                            </button>` : ''}
+                        </div>
+                      </div>
+                    </article>`;
+                }).join('')}
+              </div>
+            `}
+          </section>`;
+      }
+
+      // ========================
+      // VIEW 4: ADMIN DASHBOARD
+      // ========================
+      function renderAdminView(user) {
+        if (user.role !== 'admin') {
+          return `
+            <section class="max-w-lg mx-auto py-12 text-center fade-in">
+              <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-8 space-y-4">
+                <div class="w-12 h-12 rounded-2xl bg-[var(--warning)]/15 text-[var(--warning)] flex items-center justify-center mx-auto">
+                  ${icon('shield-check', 'w-6 h-6')}
+                </div>
+                <h1 class="text-xl font-bold">Admin Access Required</h1>
+                <p class="text-sm text-[var(--muted-foreground)]">
+                  The Admin Dashboard verifies Donor, Volunteer, and NGO profiles. Sign in with the Admin account to review pending registrations.
+                </p>
+                <div class="text-xs font-mono bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3 text-[var(--muted-foreground)]">
+                  Email: <strong class="text-[var(--foreground)]">admin@foodbridge.org</strong><br />
+                  Password: <strong class="text-[var(--foreground)]">admin123</strong>
+                </div>
+                <button type="button" data-action="quick-login" data-email="admin@foodbridge.org" data-pass="admin123"
+                  class="px-5 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold hover:opacity-90 transition cursor-pointer">
+                  Sign in as Admin
+                </button>
+              </div>
+            </section>`;
+        }
+
+        const c = counts();
+        const nonAdmins = db.users.filter((u) => u.role !== 'admin');
+        const q = ui.adminSearch.trim().toLowerCase();
+
+        const filteredUsers = nonAdmins.filter((u) => {
+          if (ui.adminRoleFilter !== 'all' && u.role !== ui.adminRoleFilter) return false;
+          if (ui.adminStatusFilter !== 'all' && u.status !== ui.adminStatusFilter) return false;
+          if (!q) return true;
+          const hay = `${u.name} ${u.email} ${u.organization} ${u.city} ${u.docNumber} ${u.role}`.toLowerCase();
+          return hay.includes(q);
+        });
+
+        const totalDonations = Math.max(1, db.donations.length);
+        const pct = (n) => Math.round((n / totalDonations) * 100);
+
+        return `
+          <section class="space-y-5 fade-in">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div>
+                <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Admin Dashboard</h1>
+                <p class="text-sm text-[var(--muted-foreground)] mt-1">
+                  Verify user profiles (Donors, Volunteers, and NGOs) and oversee live donation status.
+                </p>
+              </div>
+              <div class="inline-flex p-1 rounded-xl bg-[var(--card)] border border-[var(--border)] self-start">
+                <button type="button" data-action="admin-tab" data-tab="profiles"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${ui.adminTab === 'profiles' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">
+                  User Profile Verification
+                </button>
+                <button type="button" data-action="admin-tab" data-tab="overview"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${ui.adminTab === 'overview' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">
+                  Donation Overview
+                </button>
+              </div>
+            </div>
+
+            <!-- KPI Row -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4">
+                <div class="text-xs text-[var(--muted-foreground)]">Registered Profiles</div>
+                <div class="text-2xl font-bold tabular-nums mt-1">${nonAdmins.length}</div>
+              </div>
+              <div class="bg-[var(--card)] border ${c.pendingProfiles > 0 ? 'border-[var(--warning)]/50' : 'border-[var(--border)]'} rounded-2xl p-4">
+                <div class="text-xs text-[var(--muted-foreground)]">Pending Verifications</div>
+                <div class="text-2xl font-bold tabular-nums mt-1 text-[var(--warning)]">${c.pendingProfiles}</div>
+              </div>
+              <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4">
+                <div class="text-xs text-[var(--muted-foreground)]">Verified Profiles</div>
+                <div class="text-2xl font-bold tabular-nums mt-1 text-[var(--success)]">${c.verifiedProfiles}</div>
+              </div>
+              <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4">
+                <div class="text-xs text-[var(--muted-foreground)]">Active / Completed</div>
+                <div class="text-2xl font-bold tabular-nums mt-1">${c.pending + c.accepted} <span class="text-sm font-normal text-[var(--muted-foreground)]">/ ${c.completed}</span></div>
+              </div>
+            </div>
+
+            ${ui.adminTab === 'profiles' ? `
+              <!-- Filters -->
+              <div class="flex flex-col md:flex-row md:items-center gap-3 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3">
+                <div class="relative flex-1">
+                  <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]">${icon('search', 'w-4 h-4')}</span>
+                  <input id="admin-search-input" type="text" value="${esc(ui.adminSearch)}" placeholder="Search name, organization, city, or ID ref..."
+                    class="w-full pl-9 pr-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--card-border)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/40" />
+                </div>
+                <div class="flex items-center gap-2 overflow-x-auto tab-strip">
+                  <select id="admin-role-select" class="px-2.5 py-2 rounded-xl text-xs bg-[var(--content)] border border-[var(--card-border)]">
+                    <option value="all" ${ui.adminRoleFilter === 'all' ? 'selected' : ''}>All Roles</option>
+                    <option value="donor" ${ui.adminRoleFilter === 'donor' ? 'selected' : ''}>Food Donors</option>
+                    <option value="volunteer" ${ui.adminRoleFilter === 'volunteer' ? 'selected' : ''}>Volunteers</option>
+                    <option value="ngo" ${ui.adminRoleFilter === 'ngo' ? 'selected' : ''}>NGOs</option>
+                  </select>
+                  ${[
+                    ['all', 'All Status'],
+                    ['pending', `Pending (${c.pendingProfiles})`],
+                    ['verified', 'Verified'],
+                    ['rejected', 'Rejected']
+                  ].map(([val, lbl]) => `
+                    <button type="button" data-action="admin-status-filter" data-filter="${val}"
+                      class="px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap border transition cursor-pointer ${ui.adminStatusFilter === val ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--card-border)] hover:text-[var(--foreground)]'}">
+                      ${esc(lbl)}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Users Table (desktop) & Stacked Cards (mobile) -->
+              <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+                <div class="hidden md:block overflow-x-auto">
+                  <table class="w-full text-left border-collapse">
+                    <thead>
+                      <tr class="border-b border-[var(--border)] bg-[var(--content)] text-xs text-[var(--muted-foreground)] uppercase tracking-wider">
+                        <th class="px-4 py-3 font-semibold">User & Organization</th>
+                        <th class="px-4 py-3 font-semibold">Role</th>
+                        <th class="px-4 py-3 font-semibold">Location / Phone</th>
+                        <th class="px-4 py-3 font-semibold">ID / License Document</th>
+                        <th class="px-4 py-3 font-semibold">Status</th>
+                        <th class="px-4 py-3 font-semibold text-right">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-[var(--card-border)] text-sm">
+                      ${filteredUsers.length === 0 ? `
+                        <tr><td colspan="6" class="px-4 py-8 text-center text-sm text-[var(--muted-foreground)]">No matching profiles found.</td></tr>
+                      ` : filteredUsers.map((u) => `
+                        <tr class="hover:bg-[var(--content)]/60 transition">
+                          <td class="px-4 py-3.5">
+                            <div class="flex items-center gap-3">
+                              <div class="w-9 h-9 rounded-full bg-[var(--primary)]/12 text-[var(--primary)] text-xs font-bold flex items-center justify-center shrink-0">
+                                ${esc(initials(u.name))}
+                              </div>
+                              <div class="min-w-0">
+                                <div class="font-semibold text-sm">${esc(u.name)}</div>
+                                <div class="text-xs text-[var(--muted-foreground)] truncate">${esc(u.organization)} · ${esc(u.email)}</div>
+                              </div>
+                            </div>
+                          </td>
+                          <td class="px-4 py-3.5">${roleBadge(u.role)}</td>
+                          <td class="px-4 py-3.5 text-xs text-[var(--muted-foreground)]">
+                            <div class="text-[var(--foreground)] font-medium">${esc(u.city)}</div>
+                            <div class="font-mono">${esc(u.phone)}</div>
+                          </td>
+                          <td class="px-4 py-3.5 text-xs">
+                            <div class="text-[var(--muted-foreground)]">${esc(u.docType)}</div>
+                            <div class="font-mono font-medium">${esc(u.docNumber)}</div>
+                          </td>
+                          <td class="px-4 py-3.5">${profileStatusBadge(u.status)}</td>
+                          <td class="px-4 py-3.5 text-right whitespace-nowrap">
+                            <div class="inline-flex items-center gap-1.5">
+                              <button type="button" data-action="open-review-user-modal" data-uid="${u.id}"
+                                class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--content)] transition cursor-pointer">
+                                Review
+                              </button>
+                              ${u.status !== 'verified' ? `
+                                <button type="button" data-action="set-user-status" data-uid="${u.id}" data-status="verified"
+                                  class="px-2.5 py-1.5 rounded-lg bg-[var(--success)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition cursor-pointer">
+                                  Verify
+                                </button>` : ''}
+                              ${u.status === 'pending' ? `
+                                <button type="button" data-action="open-reject-user-modal" data-uid="${u.id}"
+                                  class="px-2.5 py-1.5 rounded-lg border border-[var(--error)]/40 text-[var(--error)] text-xs font-medium hover:bg-[var(--error)]/10 transition cursor-pointer">
+                                  Reject
+                                </button>` : ''}
+                            </div>
+                          </td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Mobile card list -->
+                <div class="md:hidden divide-y divide-[var(--card-border)]">
+                  ${filteredUsers.length === 0 ? `
+                    <div class="p-6 text-center text-sm text-[var(--muted-foreground)]">No matching profiles found.</div>
+                  ` : filteredUsers.map((u) => `
+                    <div class="p-4 space-y-2.5">
+                      <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                          <div class="w-9 h-9 rounded-full bg-[var(--primary)]/12 text-[var(--primary)] text-xs font-bold flex items-center justify-center shrink-0">${esc(initials(u.name))}</div>
+                          <div class="min-w-0">
+                            <div class="text-sm font-semibold truncate">${esc(u.name)}</div>
+                            <div class="text-xs text-[var(--muted-foreground)] truncate">${esc(u.organization)}</div>
+                          </div>
+                        </div>
+                        ${profileStatusBadge(u.status)}
+                      </div>
+                      <div class="flex flex-wrap items-center gap-2 text-xs text-[var(--muted-foreground)]">
+                        ${roleBadge(u.role)}
+                        <span>${esc(u.city)}</span>
+                        <span class="font-mono">${esc(u.docNumber)}</span>
+                      </div>
+                      <div class="flex items-center gap-2 pt-1">
+                        <button type="button" data-action="open-review-user-modal" data-uid="${u.id}"
+                          class="px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--content)] cursor-pointer">Review</button>
+                        ${u.status !== 'verified' ? `
+                          <button type="button" data-action="set-user-status" data-uid="${u.id}" data-status="verified"
+                            class="flex-1 px-3 py-1.5 rounded-lg bg-[var(--success)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">Verify Profile</button>` : ''}
+                        ${u.status === 'pending' ? `
+                          <button type="button" data-action="open-reject-user-modal" data-uid="${u.id}"
+                            class="px-3 py-1.5 rounded-lg border border-[var(--error)]/40 text-[var(--error)] text-xs font-medium cursor-pointer">Reject</button>` : ''}
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            ` : `
+              <!-- Donation Overview Tab -->
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
+                  <h2 class="text-base font-semibold">Donation Pipeline Breakdown</h2>
+                  <div class="space-y-3.5 text-xs">
+                    ${[
+                      ['Pending', c.pending, 'bg-[var(--warning)]'],
+                      ['Accepted', c.accepted, 'bg-[var(--link)]'],
+                      ['Completed', c.completed, 'bg-[var(--success)]'],
+                      ['Flagged', db.donations.filter((d) => d.status === 'flagged').length, 'bg-[var(--error)]']
+                    ].map(([lbl, num, barCls]) => `
+                      <div class="space-y-1">
+                        <div class="flex items-center justify-between">
+                          <span class="font-medium">${lbl}</span>
+                          <span class="font-mono tabular-nums text-[var(--muted-foreground)]">${num} (${pct(num)}%)</span>
+                        </div>
+                        <div class="h-2.5 rounded-full bg-[var(--content)] overflow-hidden">
+                          <div class="h-full rounded-full ${barCls}" style="width: ${pct(num)}%"></div>
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
+                  <h2 class="text-base font-semibold">NGO Verification & Capacity</h2>
+                  <div class="divide-y divide-[var(--card-border)]">
+                    ${getNgos().map((ngo) => `
+                      <div class="py-2.5 flex items-center justify-between gap-3 text-xs">
+                        <div class="min-w-0">
+                          <div class="font-semibold text-sm truncate">${esc(ngo.organization)}</div>
+                          <div class="text-[var(--muted-foreground)]">${esc(ngo.city)} · Capacity ${ngo.ngoInfo?.dailyCapacity || 150}/day</div>
+                        </div>
+                        ${profileStatusBadge(ngo.status)}
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+            `}
+          </section>`;
+      }
+
+      // ========================
+      // MODALS
+      // ========================
+      function openDonateModal(preselectedNgoId = '') {
+        const user = getCurrentUser();
+        const ngos = getNgos();
+        const defaultNgoId = preselectedNgoId || (ngos.find((n) => n.status === 'verified')?.id || ngos[0]?.id || '');
+
+        showModal(
+          'Donate Food',
+          'Submit surplus food details to notify the selected NGO and volunteers.',
+          `<form id="donate-form" class="space-y-4">
+            <div>
+              <label class="block text-xs font-medium text-[var(--muted-foreground)] mb-1" for="don-ngo">Select NGO Partner</label>
+              <select id="don-ngo" name="ngoId" required class="w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-sm">
+                ${ngos.map((n) => `<option value="${n.id}" ${n.id === defaultNgoId ? 'selected' : ''}>${esc(n.organization)} — ${esc(n.city)} (${n.status === 'verified' ? 'Verified' : 'Pending'})</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-[var(--muted-foreground)] mb-1" for="don-title">Food Item / Meal Description</label>
+              <input id="don-title" name="title" type="text" required placeholder="e.g. Fresh Cooked Vegetable Biryani & Raita"
+                class="w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-sm" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-medium text-[var(--muted-foreground)] mb-1" for="don-cat">Category</label>
+                <select id="don-cat" name="category" class="w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-sm">
+                  ${CATEGORIES.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-[var(--muted-foreground)] mb-1" for="don-qty">Quantity</label>
+                <input id="don-qty" name="quantity" type="number" min="1" required value="30"
+                  class="w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-sm tabular-nums" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-[var(--muted-foreground)] mb-1" for="don-unit">Unit</label>
+                <select id="don-unit" name="unit" class="w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-sm">
+                  <option>Meal Boxes</option>
+                  <option>Meals</option>
+                  <option>kg</option>
+                  <option>Packs</option>
+                  <option>Liters</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-medium text-[var(--muted-foreground)] mb-1" for="don-expiry">Best Before Window (hours)</label>
+                <input id="don-expiry" name="expiryHours" type="number" min="1" max="720" required value="5"
+                  class="w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-sm tabular-nums" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-[var(--muted-foreground)] mb-1" for="don-handover">Handover Option</label>
+                <select id="don-handover" name="handover" class="w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-sm">
+                  <option>Volunteer Pickup</option>
+                  <option>Donor Self Drop-off</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-medium text-[var(--muted-foreground)] mb-1" for="don-addr">Pickup Address</label>
+                <input id="don-addr" name="pickupAddress" type="text" required value="${esc(user?.address || '')}"
+                  class="w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-[var(--muted-foreground)] mb-1" for="don-phone">Contact Phone</label>
+                <input id="don-phone" name="phone" type="tel" required value="${esc(user?.phone || '')}"
+                  class="w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-[var(--muted-foreground)] mb-1" for="don-notes">Packaging & Handling Notes</label>
+              <textarea id="don-notes" name="notes" rows="2" placeholder="Vegetarian, sealed containers, pickup gate instructions..."
+                class="w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-sm"></textarea>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-2 border-t border-[var(--card-border)]">
+              <button type="button" data-action="close-modal" class="px-4 py-2 rounded-xl border border-[var(--border)] text-xs font-medium hover:bg-[var(--content)] cursor-pointer">Cancel</button>
+              <button type="submit" class="px-5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 cursor-pointer">Submit Food Donation</button>
+            </div>
+          </form>`
+        );
+      }
+
+      function openNgoDetailModal(ngoId) {
+        const ngo = getUserById(ngoId);
+        if (!ngo) return;
+        const info = ngo.ngoInfo || {};
+        const received = db.donations.filter((d) => d.ngoId === ngo.id);
+        showModal(
+          ngo.organization,
+          `NGO Registration: ${ngo.docNumber}`,
+          `<div class="space-y-4 text-sm">
+            <div class="flex items-center gap-2 flex-wrap">
+              ${profileStatusBadge(ngo.status)}
+              ${roleBadge('ngo')}
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${esc(ngo.bio)}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3.5">
+              <div><span class="text-[var(--muted-foreground)]">Coordinator:</span> <strong class="block mt-0.5">${esc(ngo.name)}</strong></div>
+              <div><span class="text-[var(--muted-foreground)]">Phone:</span> <strong class="block mt-0.5 font-mono">${esc(ngo.phone)}</strong></div>
+              <div><span class="text-[var(--muted-foreground)]">Email:</span> <strong class="block mt-0.5">${esc(ngo.email)}</strong></div>
+              <div><span class="text-[var(--muted-foreground)]">Operating Hours:</span> <strong class="block mt-0.5">${esc(info.hours || '9 AM – 8 PM')}</strong></div>
+              <div class="sm:col-span-2"><span class="text-[var(--muted-foreground)]">Address:</span> <strong class="block mt-0.5">${esc(ngo.address)}</strong></div>
+            </div>
+            <div>
+              <div class="text-xs font-semibold text-[var(--muted-foreground)] mb-1.5">Accepted Food Categories</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${(info.acceptedFood || []).map((f) => `<span class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-xs">${esc(f)}</span>`).join('')}
+              </div>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)]">
+              Daily capacity: <strong class="text-[var(--foreground)]">${info.dailyCapacity || 150} meals</strong> · Current need: <strong class="text-[var(--foreground)]">${info.currentNeed || 40} meals</strong> · Logged donations: <strong class="text-[var(--foreground)]">${received.length}</strong>
+            </div>
+            <div class="flex justify-end gap-2 pt-3 border-t border-[var(--card-border)]">
+              <button type="button" data-action="close-modal" class="px-4 py-2 rounded-xl border border-[var(--border)] text-xs font-medium cursor-pointer">Close</button>
+              <button type="button" data-action="open-donate-modal" data-ngo-id="${ngo.id}" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">Donate to This NGO</button>
+            </div>
+          </div>`
+        );
+      }
+
+      function openVerifyFoodModal(id) {
+        const d = db.donations.find((x) => x.id === id);
+        if (!d) return;
+        const donor = getUserById(d.donorId);
+        const checks = [
+          'Within safe expiry window',
+          'Quantity and description verified',
+          'Packaging sealed and hygienic',
+          'Storage requirements confirmed'
+        ];
+        showModal(
+          `Verify Available Food · ${d.id}`,
+          `${d.title} (${d.quantity} ${d.unit})`,
+          `<form id="verify-food-form" data-id="${d.id}" class="space-y-4">
+            <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3.5 text-xs space-y-1">
+              <div>Donor: <strong>${esc(donor?.organization || donor?.name)}</strong> ${donor?.status === 'verified' ? '<span class="text-[var(--success)] font-medium">(Verified Profile)</span>' : '<span class="text-[var(--warning)] font-medium">(Pending Profile)</span>'}</div>
+              <div>Pickup: ${esc(d.pickupAddress)} · Phone: <span class="font-mono">${esc(d.phone)}</span></div>
+              <div>Best Before: <strong>${fmtDate(d.expiresAt)}</strong></div>
+              ${d.notes ? `<div class="text-[var(--muted-foreground)]">Notes: ${esc(d.notes)}</div>` : ''}
+            </div>
+
+            <div class="space-y-2">
+              <div class="text-xs font-semibold">NGO Food Safety Checklist</div>
+              ${checks.map((c, i) => `
+                <label class="flex items-center gap-2.5 px-3 py-2 rounded-lg border border-[var(--card-border)] bg-[var(--content)] text-xs cursor-pointer hover:border-[var(--primary)]/50">
+                  <input type="checkbox" name="chk" value="${esc(c)}" checked class="accent-[var(--success)] w-4 h-4 rounded" />
+                  <span>${esc(c)}</span>
+                </label>
+              `).join('')}
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-[var(--muted-foreground)] mb-1" for="vf-note">Verification Note (optional)</label>
+              <textarea id="vf-note" name="note" rows="2" placeholder="Confirmed hot-packed seal and safe pickup window..."
+                class="w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-sm"></textarea>
+            </div>
+
+            <label class="flex items-center gap-2 text-xs cursor-pointer">
+              <input type="checkbox" name="alsoAccept" checked class="accent-[var(--link)] w-4 h-4 rounded" />
+              <span>Also mark donation as <strong>Accepted</strong> immediately after verification</span>
+            </label>
+
+            <div class="flex flex-wrap justify-end gap-2 pt-3 border-t border-[var(--card-border)]">
+              <button type="button" data-action="close-modal" class="px-4 py-2 rounded-xl border border-[var(--border)] text-xs font-medium cursor-pointer">Cancel</button>
+              <button type="submit" class="px-5 py-2 rounded-xl bg-[var(--success)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 cursor-pointer">Confirm & Verify Food</button>
+            </div>
+          </form>`
+        );
+      }
+
+      function openFlagFoodModal(id) {
+        const d = db.donations.find((x) => x.id === id);
+        if (!d) return;
+        showModal(
+          `Flag Food Listing · ${d.id}`,
+          d.title,
+          `<form id="flag-food-form" data-id="${d.id}" class="space-y-4">
+            <p class="text-xs text-[var(--muted-foreground)]">Explain why this listing cannot be verified for safe distribution.</p>
+            <textarea name="reason" required rows="3" placeholder="e.g. Past safe consumption window, unsealed packaging, missing contact details..."
+              class="w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-sm"></textarea>
+            <div class="flex justify-end gap-2 pt-2 border-t border-[var(--card-border)]">
+              <button type="button" data-action="close-modal" class="px-4 py-2 rounded-xl border border-[var(--border)] text-xs font-medium cursor-pointer">Cancel</button>
+              <button type="submit" class="px-4 py-2 rounded-xl bg-[var(--error)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">Flag Listing</button>
+            </div>
+          </form>`
+        );
+      }
+
+      function openTimelineModal(id) {
+        const d = db.donations.find((x) => x.id === id);
+        if (!d) return;
+        const donor = getUserById(d.donorId);
+        const ngo = getUserById(d.ngoId);
+        const vol = getUserById(d.volunteerId);
+        showModal(
+          `Tracking Timeline · ${d.id}`,
+          `${d.title} · ${d.quantity} ${d.unit}`,
+          `<div class="space-y-4">
+            <div class="flex flex-wrap items-center gap-2">
+              ${donationStatusBadge(d.status)}
+              ${foodVerifyBadge(d.foodVerification)}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3">
+              <div><span class="text-[var(--muted-foreground)]">Donor</span><div class="font-semibold mt-0.5">${esc(donor?.organization || donor?.name)}</div></div>
+              <div><span class="text-[var(--muted-foreground)]">NGO</span><div class="font-semibold mt-0.5">${esc(ngo?.organization || '—')}</div></div>
+              <div><span class="text-[var(--muted-foreground)]">Volunteer</span><div class="font-semibold mt-0.5">${esc(vol?.name || 'Not assigned')}</div></div>
+            </div>
+            <div class="space-y-3 pl-2 border-l-2 border-[var(--border)] ml-2">
+              ${d.timeline.map((ev) => `
+                <div class="relative pl-4">
+                  <span class="absolute -left-[21px] top-1 w-3 h-3 rounded-full bg-[var(--primary)] border-2 border-[var(--card)]"></span>
+                  <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <span class="text-xs font-semibold">${esc(ev.action)}</span>
+                    <span class="text-xs text-[var(--muted-foreground)] font-mono">${fmtDate(ev.at)}</span>
+                  </div>
+                  <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${esc(ev.actor)} — ${esc(ev.detail)}</div>
+                </div>
+              `).join('')}
+            </div>
+
+            <form id="timeline-note-form" data-id="${d.id}" class="flex gap-2 pt-3 border-t border-[var(--card-border)]">
+              <input name="note" type="text" required placeholder="Add a pickup or status update note..."
+                class="flex-1 px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs" />
+              <button type="submit" class="px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">Add Note</button>
+            </form>
+          </div>`
+        );
+      }
+
+      function openReviewUserModal(uid) {
+        const u = getUserById(uid);
+        if (!u) return;
+        const donationsMade = db.donations.filter((d) => d.donorId === u.id).length;
+        const pickupsDone = db.donations.filter((d) => d.volunteerId === u.id).length;
+        const ngoReceived = db.donations.filter((d) => d.ngoId === u.id).length;
+
+        showModal(
+          `Profile Review · ${u.name}`,
+          `${u.organization} (${u.role.toUpperCase()})`,
+          `<form id="review-user-form" data-uid="${u.id}" class="space-y-4 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">${roleBadge(u.role)} ${profileStatusBadge(u.status)}</div>
+              <span class="text-[var(--muted-foreground)]">Joined ${relativeTime(u.joinedAt)}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3.5">
+              <div><span class="text-[var(--muted-foreground)]">Email</span><div class="font-medium mt-0.5">${esc(u.email)}</div></div>
+              <div><span class="text-[var(--muted-foreground)]">Phone</span><div class="font-medium font-mono mt-0.5">${esc(u.phone)}</div></div>
+              <div><span class="text-[var(--muted-foreground)]">City</span><div class="font-medium mt-0.5">${esc(u.city)}</div></div>
+              <div><span class="text-[var(--muted-foreground)]">${esc(u.docType)}</span><div class="font-semibold font-mono mt-0.5">${esc(u.docNumber)}</div></div>
+              <div class="sm:col-span-2"><span class="text-[var(--muted-foreground)]">Address</span><div class="font-medium mt-0.5">${esc(u.address || u.city)}</div></div>
+            </div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">${esc(u.bio || 'No bio provided.')}</p>
+            <div class="flex flex-wrap gap-3 text-[var(--muted-foreground)]">
+              ${u.role === 'donor' ? `<span>Donations posted: <strong class="text-[var(--foreground)]">${donationsMade}</strong></span>` : ''}
+              ${u.role === 'volunteer' ? `<span>Pickups assigned: <strong class="text-[var(--foreground)]">${pickupsDone}</strong></span>` : ''}
+              ${u.role === 'ngo' ? `<span>Donations directed: <strong class="text-[var(--foreground)]">${ngoReceived}</strong></span>` : ''}
+            </div>
+            <div>
+              <label class="block font-medium text-[var(--muted-foreground)] mb-1" for="adm-note">Admin Verification Notes</label>
+              <textarea id="adm-note" name="notes" rows="2" placeholder="Record document check or rejection reason..."
+                class="w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-sm">${esc(u.notes || '')}</textarea>
+            </div>
+            <div class="flex flex-wrap justify-between gap-2 pt-3 border-t border-[var(--card-border)]">
+              <div class="flex gap-2">
+                ${u.status !== 'pending' ? `<button type="button" data-action="review-decision" data-uid="${u.id}" data-status="pending" class="px-3 py-2 rounded-xl border border-[var(--border)] hover:bg-[var(--content)] cursor-pointer">Set Pending</button>` : ''}
+                <button type="button" data-action="review-decision" data-uid="${u.id}" data-status="rejected" class="px-3.5 py-2 rounded-xl border border-[var(--error)]/40 text-[var(--error)] font-medium hover:bg-[var(--error)]/10 cursor-pointer">Reject</button>
+              </div>
+              <button type="submit" class="px-5 py-2 rounded-xl bg-[var(--success)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 cursor-pointer">Verify Profile</button>
+            </div>
+          </form>`
+        );
+      }
+
+      function openRejectUserModal(uid) {
+        const u = getUserById(uid);
+        if (!u) return;
+        showModal(
+          `Reject Profile · ${u.name}`,
+          `${u.organization} (${u.docNumber})`,
+          `<form id="reject-user-form" data-uid="${uid}" class="space-y-4">
+            <p class="text-xs text-[var(--muted-foreground)]">Add a clear note explaining what the user needs to fix before re-verification.</p>
+            <textarea name="reason" required rows="3" placeholder="e.g. License number could not be matched or document is blurry."
+              class="w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-sm"></textarea>
+            <div class="flex justify-end gap-2 pt-2 border-t border-[var(--card-border)]">
+              <button type="button" data-action="close-modal" class="px-4 py-2 rounded-xl border border-[var(--border)] text-xs cursor-pointer">Cancel</button>
+              <button type="submit" class="px-4 py-2 rounded-xl bg-[var(--error)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">Confirm Rejection</button>
+            </div>
+          </form>`
+        );
+      }
+
+      function openMyProfileModal() {
+        const u = getCurrentUser();
+        if (!u) return;
+        showModal(
+          'My Profile',
+          u.email,
+          `<div class="space-y-4 text-xs">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-[var(--primary)]/15 text-[var(--primary)] text-base font-bold flex items-center justify-center">${esc(initials(u.name))}</div>
+              <div>
+                <div class="text-base font-bold">${esc(u.name)}</div>
+                <div class="flex items-center gap-1.5 mt-1">${roleBadge(u.role)} ${profileStatusBadge(u.status)}</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3.5">
+              <div><span class="text-[var(--muted-foreground)]">Organization</span><div class="font-semibold mt-0.5">${esc(u.organization)}</div></div>
+              <div><span class="text-[var(--muted-foreground)]">Phone</span><div class="font-mono font-semibold mt-0.5">${esc(u.phone)}</div></div>
+              <div><span class="text-[var(--muted-foreground)]">City</span><div class="font-semibold mt-0.5">${esc(u.city)}</div></div>
+              <div><span class="text-[var(--muted-foreground)]">${esc(u.docType)}</span><div class="font-mono font-semibold mt-0.5">${esc(u.docNumber)}</div></div>
+            </div>
+            ${u.notes ? `<div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)]"><span class="text-[var(--muted-foreground)]">Admin note:</span> ${esc(u.notes)}</div>` : ''}
+            <div class="flex justify-end pt-2 border-t border-[var(--card-border)]">
+              <button type="button" data-action="close-modal" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">Done</button>
+            </div>
+          </div>`
+        );
+      }
+
+      // ========================
+      // MAIN RENDER
+      // ========================
+      function render() {
+        const app = document.getElementById('app');
+        const user = getCurrentUser();
+        if (!user) {
+          app.innerHTML = renderAuth();
+          return;
+        }
+        let body = '';
+        if (ui.view === 'donate') body = renderDonateView(user);
+        else if (ui.view === 'available') body = renderAvailableView(user);
+        else if (ui.view === 'tracking') body = renderTrackingView(user);
+        else if (ui.view === 'admin') body = renderAdminView(user);
+
+        app.innerHTML = `
+          <div class="min-h-screen flex flex-col bg-[var(--background)]">
+            ${renderHeader(user)}
+            <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+              ${renderVerificationBanner(user)}
+              ${body}
+            </main>
+            <footer class="border-t border-[var(--card-border)] mt-10 py-4 px-4 text-center text-xs text-[var(--muted-foreground)]">
+              Food Bridge Demo Network · Data is stored locally in your browser ·
+              <button type="button" data-action="reset-data" class="underline hover:text-[var(--foreground)] cursor-pointer">Reset sample data</button>
+            </footer>
+          </div>`;
+      }
+
+      // ========================
+      // ACTIONS & EVENTS
+      // ========================
+      function signIn(email, password) {
+        const found = db.users.find(
+          (u) => u.email.toLowerCase() === String(email).trim().toLowerCase() && u.password === password
+        );
+        if (!found) {
+          ui.authError = 'Invalid email or password. Try one of the quick login credentials below.';
+          render();
+          return;
+        }
+        ui.currentUserId = found.id;
+        ui.authError = '';
+        ui.menuOpen = false;
+        // Land on the most helpful primary view for each role
+        if (found.role === 'ngo') ui.view = 'available';
+        else if (found.role === 'admin') ui.view = 'admin';
+        else if (found.role === 'volunteer') ui.view = 'tracking';
+        else ui.view = 'donate';
+        render();
+        toast(`Signed in as ${found.name} (${found.role.toUpperCase()})`);
+      }
+
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) {
+          if (ui.menuOpen && !e.target.closest('header')) {
+            ui.menuOpen = false;
+            render();
+          }
+          return;
+        }
+        const action = btn.dataset.action;
+
+        if (action === 'close-modal') { closeModal(); return; }
+        if (action === 'auth-tab') { ui.authTab = btn.dataset.tab; ui.authError = ''; render(); return; }
+        if (action === 'quick-login') { signIn(btn.dataset.email, btn.dataset.pass); return; }
+        if (action === 'toggle-menu') { ui.menuOpen = !ui.menuOpen; render(); return; }
+        if (action === 'logout') { ui.currentUserId = null; ui.menuOpen = false; ui.authError = ''; render(); toast('Signed out successfully'); return; }
+        if (action === 'reset-data') {
+          db = createSeedData();
+          saveState();
+          ui.menuOpen = false;
+          render();
+          toast('Sample data restored');
+          return;
+        }
+        if (action === 'nav') { ui.view = btn.dataset.view; ui.menuOpen = false; render(); return; }
+        if (action === 'open-my-profile') { ui.menuOpen = false; render(); openMyProfileModal(); return; }
+
+        // Filters
+        if (action === 'ngo-filter') { ui.ngoFilter = btn.dataset.filter; render(); return; }
+        if (action === 'clear-ngo-filters') { ui.ngoSearch = ''; ui.ngoFilter = 'all'; render(); return; }
+        if (action === 'food-verify-filter') { ui.foodVerifyFilter = btn.dataset.filter; render(); return; }
+        if (action === 'track-status-filter') { ui.trackStatusFilter = btn.dataset.filter; render(); return; }
+        if (action === 'admin-tab') { ui.adminTab = btn.dataset.tab; render(); return; }
+        if (action === 'admin-status-filter') { ui.adminStatusFilter = btn.dataset.filter; render(); return; }
+
+        // Modals
+        if (action === 'open-donate-modal') { closeModal(); openDonateModal(btn.dataset.ngoId || ''); return; }
+        if (action === 'view-ngo-detail') { openNgoDetailModal(btn.dataset.ngoId); return; }
+        if (action === 'open-verify-food-modal') { openVerifyFoodModal(btn.dataset.id); return; }
+        if (action === 'open-flag-food-modal') { openFlagFoodModal(btn.dataset.id); return; }
+        if (action === 'open-timeline-modal') { openTimelineModal(btn.dataset.id); return; }
+        if (action === 'open-review-user-modal') { openReviewUserModal(btn.dataset.uid); return; }
+        if (action === 'open-reject-user-modal') { openRejectUserModal(btn.dataset.uid); return; }
+
+        // Direct status transitions
+        if (action === 'update-donation-status') {
+          const user = getCurrentUser();
+          const d = db.donations.find((x) => x.id === btn.dataset.id);
+          if (!d || !user) return;
+          const next = btn.dataset.status;
+          d.status = next;
+          const label = next === 'accepted' ? 'Donation Accepted' : next === 'completed' ? 'Donation Completed' : 'Status Updated';
+          d.timeline.push({
+            at: new Date().toISOString(),
+            actor: `${user.name} (${user.role.toUpperCase()})`,
+            action: label,
+            detail: `Tracking status updated to ${next.toUpperCase()}.`
+          });
+          saveState();
+          render();
+          toast(`${d.id} marked as ${next.toUpperCase()}`);
+          return;
+        }
+
+        if (action === 'claim-pickup') {
+          const user = getCurrentUser();
+          const d = db.donations.find((x) => x.id === btn.dataset.id);
+          if (!d || !user) return;
+          d.volunteerId = user.id;
+          if (d.status === 'pending' && d.foodVerification?.status === 'verified') {
+            d.status = 'accepted';
+          }
+          d.timeline.push({
+            at: new Date().toISOString(),
+            actor: `${user.name} (Volunteer)`,
+            action: 'Pickup Claimed',
+            detail: `${user.name} accepted pickup responsibility for delivery.`
+          });
+          saveState();
+          render();
+          toast(`Pickup claimed for ${d.id}!`);
+          return;
+        }
+
+        if (action === 'set-user-status' || action === 'review-decision') {
+          const target = getUserById(btn.dataset.uid);
+          if (!target) return;
+          const nextStatus = btn.dataset.status;
+          target.status = nextStatus;
+          if (nextStatus === 'verified') target.verifiedAt = new Date().toISOString();
+          if (action === 'review-decision') {
+            const noteEl = document.getElementById('adm-note');
+            if (noteEl) target.notes = noteEl.value.trim();
+            closeModal();
+          }
+          saveState();
+          render();
+          toast(`${target.name} marked as ${nextStatus.toUpperCase()}`, nextStatus === 'rejected' ? 'warning' : 'success');
+          return;
+        }
+      });
+
+      document.addEventListener('input', (e) => {
+        const id = e.target.id;
+        if (id === 'ngo-search-input' || id === 'food-search-input' || id === 'track-search-input' || id === 'admin-search-input') {
+          const pos = e.target.selectionStart;
+          if (id === 'ngo-search-input') ui.ngoSearch = e.target.value;
+          if (id === 'food-search-input') ui.foodSearch = e.target.value;
+          if (id === 'track-search-input') ui.trackSearch = e.target.value;
+          if (id === 'admin-search-input') ui.adminSearch = e.target.value;
+          render();
+          const nextEl = document.getElementById(id);
+          if (nextEl) { nextEl.focus(); nextEl.setSelectionRange(pos, pos); }
+        }
+      });
+
+      document.addEventListener('change', (e) => {
+        if (e.target.id === 'food-category-select') { ui.foodCategoryFilter = e.target.value; render(); }
+        if (e.target.id === 'admin-role-select') { ui.adminRoleFilter = e.target.value; render(); }
+      });
+
+      document.addEventListener('submit', (e) => {
+        const form = e.target;
+        e.preventDefault();
+
+        if (form.id === 'login-form') {
+          signIn(form.email.value, form.password.value);
+          return;
+        }
+
+        if (form.id === 'register-form') {
+          const email = form.email.value.trim().toLowerCase();
+          if (db.users.some((u) => u.email.toLowerCase() === email)) {
+            ui.authError = 'An account with this email already exists.';
+            render();
+            return;
+          }
+          const role = form.role.value;
+          const docType = role === 'ngo' ? 'NGO 12A / 80G Reg' : role === 'donor' ? 'FSSAI Food License' : 'Government ID';
+          const newUser = {
+            id: `u-${Date.now()}`,
+            name: form.name.value.trim(),
+            email,
+            password: form.password.value,
+            role,
+            organization: form.organization.value.trim() || (role === 'volunteer' ? 'Independent Volunteer' : form.name.value.trim()),
+            phone: form.phone.value.trim(),
+            city: form.city.value.trim(),
+            address: form.city.value.trim(),
+            docType,
+            docNumber: form.docNumber.value.trim(),
+            status: 'pending',
+            joinedAt: new Date().toISOString(),
+            verifiedAt: null,
+            notes: '',
+            bio: `Newly registered ${role} profile awaiting verification.`,
+            ...(role === 'ngo'
+              ? {
+                  ngoInfo: {
+                    hours: '9:00 AM – 9:00 PM',
+                    dailyCapacity: 150,
+                    currentNeed: 50,
+                    distanceKm: 3.2,
+                    acceptedFood: ['Cooked Meals', 'Dry Rations', 'Packaged Food']
+                  }
+                }
+              : {})
+          };
+          db.users.unshift(newUser);
+          saveState();
+          ui.currentUserId = newUser.id;
+          ui.authError = '';
+          ui.view = role === 'ngo' ? 'available' : 'donate';
+          render();
+          toast('Account created! Profile is pending Admin verification.', 'warning');
+          return;
+        }
+
+        if (form.id === 'donate-form') {
+          const user = getCurrentUser();
+          if (!user) return;
+          const ngo = getUserById(form.ngoId.value);
+          const nextNum = 1047 + db.donations.length;
+          const expHrs = Math.max(1, Number(form.expiryHours.value || 5));
+          const newDonation = {
+            id: `DN-${nextNum}`,
+            title: form.title.value.trim(),
+            category: form.category.value,
+            quantity: Math.max(1, Number(form.quantity.value || 1)),
+            unit: form.unit.value,
+            donorId: user.id,
+            ngoId: form.ngoId.value,
+            volunteerId: null,
+            pickupAddress: form.pickupAddress.value.trim(),
+            phone: form.phone.value.trim(),
+            preparedAt: new Date().toISOString(),
+            expiresAt: new Date(Date.now() + expHrs * 3600000).toISOString(),
+            handover: form.handover.value,
+            dietary: [],
+            notes: form.notes.value.trim(),
+            status: 'pending',
+            foodVerification: {
+              status: 'awaiting',
+              verifiedBy: null,
+              verifiedAt: null,
+              note: '',
+              checklist: []
+            },
+            timeline: [
+              {
+                at: new Date().toISOString(),
+                actor: `${user.name} (${user.role.toUpperCase()})`,
+                action: 'Donation Posted',
+                detail: `Submitted for ${ngo?.organization || 'NGO'} — awaiting food verification.`
+              }
+            ]
+          };
+          db.donations.unshift(newDonation);
+          saveState();
+          closeModal();
+          ui.view = 'tracking';
+          ui.trackStatusFilter = 'all';
+          render();
+          toast(`Donation ${newDonation.id} sent to ${ngo?.organization || 'NGO'}!`);
+          return;
+        }
+
+        if (form.id === 'verify-food-form') {
+          const user = getCurrentUser();
+          const d = db.donations.find((x) => x.id === form.dataset.id);
+          if (!d || !user) return;
+          const checked = [...form.querySelectorAll('input[name="chk"]:checked')].map((c) => c.value);
+          if (checked.length < 4) {
+            toast('Please confirm all 4 food safety checklist items.', 'warning');
+            return;
+          }
+          const note = form.note.value.trim();
+          const alsoAccept = form.alsoAccept.checked;
+          d.foodVerification = {
+            status: 'verified',
+            verifiedBy: user.organization || user.name,
+            verifiedAt: new Date().toISOString(),
+            note,
+            checklist: checked
+          };
+          if (alsoAccept && d.status === 'pending') {
+            d.status = 'accepted';
+          }
+          d.timeline.push({
+            at: new Date().toISOString(),
+            actor: `${user.name} (${user.role === 'ngo' ? 'NGO' : 'Admin'})`,
+            action: alsoAccept ? 'Food Verified & Accepted' : 'Food Verified',
+            detail: note || 'All 4 safety checklist items confirmed.'
+          });
+          saveState();
+          closeModal();
+          render();
+          toast(`${d.id} verified${alsoAccept ? ' & accepted' : ''}!`);
+          return;
+        }
+
+        if (form.id === 'flag-food-form') {
+          const user = getCurrentUser();
+          const d = db.donations.find((x) => x.id === form.dataset.id);
+          if (!d || !user) return;
+          const reason = form.reason.value.trim();
+          d.status = 'flagged';
+          d.foodVerification = {
+            status: 'flagged',
+            verifiedBy: user.organization || user.name,
+            verifiedAt: new Date().toISOString(),
+            note: reason,
+            checklist: []
+          };
+          d.timeline.push({
+            at: new Date().toISOString(),
+            actor: `${user.name} (${user.role === 'ngo' ? 'NGO' : 'Admin'})`,
+            action: 'Listing Flagged',
+            detail: reason
+          });
+          saveState();
+          closeModal();
+          render();
+          toast(`${d.id} flagged for review`, 'warning');
+          return;
+        }
+
+        if (form.id === 'timeline-note-form') {
+          const user = getCurrentUser();
+          const d = db.donations.find((x) => x.id === form.dataset.id);
+          if (!d || !user) return;
+          const note = form.note.value.trim();
+          d.timeline.push({
+            at: new Date().toISOString(),
+            actor: `${user.name} (${user.role.toUpperCase()})`,
+            action: 'Update Note',
+            detail: note
+          });
+          saveState();
+          openTimelineModal(d.id);
+          toast('Timeline note added');
+          return;
+        }
+
+        if (form.id === 'review-user-form') {
+          const target = getUserById(form.dataset.uid);
+          if (!target) return;
+          target.status = 'verified';
+          target.verifiedAt = new Date().toISOString();
+          target.notes = form.notes.value.trim();
+          saveState();
+          closeModal();
+          render();
+          toast(`${target.name} profile verified!`);
+          return;
+        }
+
+        if (form.id === 'reject-user-form') {
+          const target = getUserById(form.dataset.uid);
+          if (!target) return;
+          target.status = 'rejected';
+          target.notes = form.reason.value.trim();
+          saveState();
+          closeModal();
+          render();
+          toast(`${target.name} profile rejected`, 'warning');
+          return;
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
