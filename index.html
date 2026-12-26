@@ -7,44 +7,144 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --background: #f8faf9;
-      --content: #f1f5f3;
+      --background: #f6faf7;
+      --content: #edf5f0;
       --card: #ffffff;
-      --card-border: #e5ebe7;
-      --border: #d5dfd9;
-      --foreground: #14221b;
-      --muted-foreground: #52665c;
-      --primary: #15803d;
+      --card-border: #dce8e0;
+      --border: #c9dbd0;
+      --foreground: #122119;
+      --muted-foreground: #4c6357;
+      --primary: #059669;
       --primary-foreground: #ffffff;
       --success: #16a34a;
-      --warning: #b45309;
-      --error: #dc2626;
+      --warning: #d97706;
+      --error: #e11d48;
       --link: #0284c7;
+      --coral: #ea580c;
+      --amber: #f59e0b;
+      --teal: #0d9488;
+      --indigo: #4f46e5;
+      --rose: #e11d48;
+      --hero-bg: linear-gradient(135deg, #065f46 0%, #0d9488 52%, #0284c7 100%);
+      --page-wash: radial-gradient(circle at 8% 12%, rgba(16, 185, 129, 0.14), transparent 36%),
+                   radial-gradient(circle at 92% 8%, rgba(245, 158, 11, 0.14), transparent 34%),
+                   radial-gradient(circle at 84% 88%, rgba(14, 165, 233, 0.12), transparent 38%),
+                   radial-gradient(circle at 12% 85%, rgba(249, 115, 22, 0.10), transparent 34%);
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --background: #0f1613;
-        --content: #16201b;
-        --card: #1a2620;
-        --card-border: #26372e;
-        --border: #31463b;
-        --foreground: #edf4f0;
-        --muted-foreground: #9cb2a6;
-        --primary: #22c55e;
+        --background: #0b1411;
+        --content: #121f1a;
+        --card: #162620;
+        --card-border: #233a31;
+        --border: #2e4a3f;
+        --foreground: #eff7f2;
+        --muted-foreground: #9cb7a8;
+        --primary: #34d399;
         --primary-foreground: #052e16;
         --success: #4ade80;
         --warning: #fbbf24;
-        --error: #f87171;
+        --error: #fb7185;
         --link: #38bdf8;
+        --coral: #fb923c;
+        --amber: #fbbf24;
+        --teal: #2dd4bf;
+        --indigo: #818cf8;
+        --rose: #fb7185;
+        --hero-bg: linear-gradient(135deg, #064e3b 0%, #0f766e 52%, #0369a1 100%);
+        --page-wash: radial-gradient(circle at 8% 12%, rgba(52, 211, 153, 0.14), transparent 38%),
+                     radial-gradient(circle at 92% 8%, rgba(251, 191, 36, 0.10), transparent 36%),
+                     radial-gradient(circle at 84% 88%, rgba(56, 189, 248, 0.11), transparent 40%),
+                     radial-gradient(circle at 12% 85%, rgba(251, 146, 60, 0.08), transparent 36%);
       }
     }
     body {
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--background);
+      background-image: var(--page-wash);
+      background-attachment: fixed;
     }
 
-    .fade-in { animation: fadeIn 0.2s ease-out; }
+    .brand-bar {
+      height: 4px;
+      background: linear-gradient(90deg, #10b981 0%, #0ea5e9 34%, #f59e0b 68%, #f97316 100%);
+    }
+    .brand-mark {
+      background: linear-gradient(135deg, #10b981 0%, #0d9488 55%, #0284c7 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 16px -6px rgba(13, 148, 136, 0.65);
+    }
+    .hero-panel {
+      background: var(--hero-bg);
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-panel::after {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.35), transparent 70%);
+      top: -80px;
+      right: -80px;
+      pointer-events: none;
+    }
+    .hero-panel::before {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(249, 115, 22, 0.28), transparent 70%);
+      bottom: -70px;
+      left: -60px;
+      pointer-events: none;
+    }
+    .btn-grad-emerald {
+      background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px -4px rgba(5, 150, 105, 0.55);
+    }
+    .btn-grad-coral {
+      background: linear-gradient(135deg, #ea580c 0%, #f59e0b 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px -4px rgba(234, 88, 12, 0.5);
+    }
+    .btn-grad-sky {
+      background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px -4px rgba(2, 132, 199, 0.5);
+    }
+    .btn-grad-rose {
+      background: linear-gradient(135deg, #e11d48 0%, #f97316 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px -4px rgba(225, 29, 72, 0.5);
+    }
+    .card-lift {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -18px rgba(15, 23, 42, 0.35);
+    }
+    .tint-coral { background: color-mix(in srgb, var(--coral) 12%, transparent); color: var(--coral); border-color: color-mix(in srgb, var(--coral) 32%, transparent); }
+    .tint-amber { background: color-mix(in srgb, var(--amber) 14%, transparent); color: var(--warning); border-color: color-mix(in srgb, var(--amber) 35%, transparent); }
+    .tint-emerald { background: color-mix(in srgb, var(--success) 13%, transparent); color: var(--success); border-color: color-mix(in srgb, var(--success) 32%, transparent); }
+    .tint-sky { background: color-mix(in srgb, var(--link) 13%, transparent); color: var(--link); border-color: color-mix(in srgb, var(--link) 32%, transparent); }
+    .tint-teal { background: color-mix(in srgb, var(--teal) 13%, transparent); color: var(--teal); border-color: color-mix(in srgb, var(--teal) 32%, transparent); }
+    .tint-indigo { background: color-mix(in srgb, var(--indigo) 12%, transparent); color: var(--indigo); border-color: color-mix(in srgb, var(--indigo) 32%, transparent); }
+    .tint-rose { background: color-mix(in srgb, var(--rose) 12%, transparent); color: var(--rose); border-color: color-mix(in srgb, var(--rose) 32%, transparent); }
+
+    .kpi-emerald { background: linear-gradient(135deg, color-mix(in srgb, var(--success) 13%, var(--card)), var(--card)); border-color: color-mix(in srgb, var(--success) 30%, var(--border)); }
+    .kpi-amber   { background: linear-gradient(135deg, color-mix(in srgb, var(--amber) 14%, var(--card)), var(--card)); border-color: color-mix(in srgb, var(--amber) 34%, var(--border)); }
+    .kpi-sky     { background: linear-gradient(135deg, color-mix(in srgb, var(--link) 13%, var(--card)), var(--card)); border-color: color-mix(in srgb, var(--link) 30%, var(--border)); }
+    .kpi-coral   { background: linear-gradient(135deg, color-mix(in srgb, var(--coral) 12%, var(--card)), var(--card)); border-color: color-mix(in srgb, var(--coral) 30%, var(--border)); }
+
+    .fade-in { animation: fadeIn 0.22s ease-out; }
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
+      from { opacity: 0; transform: translateY(5px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .tab-strip::-webkit-scrollbar { display: none; }
@@ -739,13 +839,26 @@
 
       function roleBadge(role) {
         const map = {
-          donor: { label: 'Food Donor', cls: 'bg-[var(--primary)]/12 text-[var(--primary)] border-[var(--primary)]/25' },
-          volunteer: { label: 'Volunteer', cls: 'bg-[var(--link)]/12 text-[var(--link)] border-[var(--link)]/25' },
-          ngo: { label: 'NGO Partner', cls: 'bg-[var(--success)]/12 text-[var(--success)] border-[var(--success)]/25' },
-          admin: { label: 'Admin', cls: 'bg-[var(--warning)]/15 text-[var(--warning)] border-[var(--warning)]/30' }
+          donor: { label: 'Food Donor', cls: 'tint-coral' },
+          volunteer: { label: 'Volunteer', cls: 'tint-sky' },
+          ngo: { label: 'NGO Partner', cls: 'tint-emerald' },
+          admin: { label: 'Admin', cls: 'tint-amber' }
         };
         const r = map[role] || { label: role, cls: 'bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--border)]' };
-        return `<span class="inline-flex items-center px-2 py-0.5 rounded-full border text-xs font-medium whitespace-nowrap ${r.cls}">${esc(r.label)}</span>`;
+        return `<span class="inline-flex items-center px-2 py-0.5 rounded-full border text-xs font-semibold whitespace-nowrap ${r.cls}">${esc(r.label)}</span>`;
+      }
+
+      function catPill(cat) {
+        const map = {
+          'Cooked Meals': 'tint-coral',
+          'Bakery & Bread': 'tint-amber',
+          'Dry Rations': 'tint-indigo',
+          'Fresh Produce': 'tint-emerald',
+          'Packaged Food': 'tint-teal',
+          'Dairy & Beverages': 'tint-sky'
+        };
+        const cls = map[cat] || 'bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--card-border)]';
+        return `<span class="px-2 py-0.5 rounded-full border text-xs font-medium whitespace-nowrap ${cls}">${esc(cat)}</span>`;
       }
 
       function profileStatusBadge(status) {
@@ -878,63 +991,65 @@
         const activeVols = db.users.filter((u) => u.role === 'volunteer' && u.status === 'verified').length;
 
         const demoAccounts = [
-          { label: 'Food Donor', role: 'donor', email: 'donor@foodbridge.org', pass: 'donor123', desc: 'List NGOs, post food & track' },
-          { label: 'Volunteer', role: 'volunteer', email: 'volunteer@foodbridge.org', pass: 'volunteer123', desc: 'Donate, claim & complete pickups' },
-          { label: 'NGO Partner', role: 'ngo', email: 'ngo@foodbridge.org', pass: 'ngo123', desc: 'Verify available food & accept' },
-          { label: 'Admin', role: 'admin', email: 'admin@foodbridge.org', pass: 'admin123', desc: 'Verify user profiles & monitor' }
+          { label: 'Food Donor', role: 'donor', email: 'donor@foodbridge.org', pass: 'donor123', desc: 'List NGOs, post food & track', cls: 'tint-coral', iconName: 'heart-hand' },
+          { label: 'Volunteer', role: 'volunteer', email: 'volunteer@foodbridge.org', pass: 'volunteer123', desc: 'Donate, claim & complete pickups', cls: 'tint-sky', iconName: 'truck' },
+          { label: 'NGO Partner', role: 'ngo', email: 'ngo@foodbridge.org', pass: 'ngo123', desc: 'Verify available food & accept', cls: 'tint-emerald', iconName: 'building' },
+          { label: 'Admin', role: 'admin', email: 'admin@foodbridge.org', pass: 'admin123', desc: 'Verify user profiles & monitor', cls: 'tint-amber', iconName: 'shield-check' }
         ];
 
         return `
-          <div class="min-h-screen flex flex-col lg:flex-row bg-[var(--background)]">
-            <!-- Left overview panel -->
-            <div class="lg:w-[46%] xl:w-[44%] border-b lg:border-b-0 lg:border-r border-[var(--border)] bg-[var(--card)] p-6 sm:p-10 flex flex-col justify-between gap-8">
-              <div>
-                <div class="flex items-center gap-2.5 mb-8">
-                  <div class="w-9 h-9 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shadow-sm">
+          <div class="min-h-screen flex flex-col">
+            <div class="brand-bar shrink-0"></div>
+            <div class="flex-1 flex flex-col lg:flex-row">
+            <!-- Left vibrant hero panel -->
+            <div class="hero-panel lg:w-[46%] xl:w-[44%] p-6 sm:p-10 flex flex-col justify-between gap-8 shadow-lg">
+              <div class="relative z-10">
+                <div class="flex items-center gap-3 mb-8">
+                  <div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur border border-white/30 text-white flex items-center justify-center shadow-sm">
                     ${icon('heart-hand', 'w-5 h-5')}
                   </div>
                   <div>
-                    <div class="text-base font-bold tracking-tight leading-none">Food Bridge</div>
-                    <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Community Food Rescue Network</div>
+                    <div class="text-lg font-bold tracking-tight leading-none text-white">Food Bridge</div>
+                    <div class="text-xs text-white/80 mt-0.5">Community Food Rescue Network</div>
                   </div>
                 </div>
 
-                <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-tight max-w-md">
+                <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-tight max-w-md text-white">
                   Connect surplus meals with verified NGOs and local volunteers.
                 </h1>
-                <p class="text-sm text-[var(--muted-foreground)] mt-3 max-w-md leading-relaxed">
-                  One workspace for food donors to browse verified NGOs and submit donations, NGOs to verify food safety, volunteers to deliver pickups, and admins to verify every member profile.
+                <p class="text-sm text-white/85 mt-3 max-w-md leading-relaxed">
+                  One unified workspace for food donors to browse verified NGOs and submit donations, NGOs to verify food safety, volunteers to deliver pickups, and admins to verify every member profile.
                 </p>
 
                 <div class="grid grid-cols-3 gap-3 mt-7 max-w-md">
-                  <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
-                    <div class="text-lg font-bold tabular-nums">${c.totalMeals}+</div>
-                    <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Units Moved</div>
+                  <div class="p-3.5 rounded-xl bg-white/15 backdrop-blur border border-white/25">
+                    <div class="text-xl font-bold tabular-nums text-amber-200">${c.totalMeals}+</div>
+                    <div class="text-xs text-white/85 mt-0.5">Units Moved</div>
                   </div>
-                  <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
-                    <div class="text-lg font-bold tabular-nums">${verifiedNgos}</div>
-                    <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Verified NGOs</div>
+                  <div class="p-3.5 rounded-xl bg-white/15 backdrop-blur border border-white/25">
+                    <div class="text-xl font-bold tabular-nums text-emerald-200">${verifiedNgos}</div>
+                    <div class="text-xs text-white/85 mt-0.5">Verified NGOs</div>
                   </div>
-                  <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
-                    <div class="text-lg font-bold tabular-nums">${activeVols}</div>
-                    <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Volunteers</div>
+                  <div class="p-3.5 rounded-xl bg-white/15 backdrop-blur border border-white/25">
+                    <div class="text-xl font-bold tabular-nums text-sky-200">${activeVols}</div>
+                    <div class="text-xs text-white/85 mt-0.5">Volunteers</div>
                   </div>
                 </div>
               </div>
 
-              <div class="space-y-3 pt-4 border-t border-[var(--card-border)] max-w-md">
-                <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">How it works</div>
-                <div class="flex items-start gap-3 text-sm">
-                  <span class="w-6 h-6 rounded-full bg-[var(--primary)]/15 text-[var(--primary)] text-xs font-bold flex items-center justify-center shrink-0">1</span>
-                  <div><span class="font-medium">Donate Food:</span> Pick a verified NGO from the directory and post meal details.</div>
+              <div class="relative z-10 space-y-3 pt-5 border-t border-white/20 max-w-md">
+                <div class="text-xs font-semibold uppercase tracking-wider text-white/75">How it works</div>
+                <div class="flex items-start gap-3 text-sm text-white/95">
+                  <span class="w-6 h-6 rounded-full bg-amber-400 text-slate-900 text-xs font-bold flex items-center justify-center shrink-0 shadow-sm">1</span>
+                  <div><span class="font-semibold text-white">Donate Food:</span> Pick a verified NGO from the directory and post meal details.</div>
                 </div>
-                <div class="flex items-start gap-3 text-sm">
-                  <span class="w-6 h-6 rounded-full bg-[var(--success)]/15 text-[var(--success)] text-xs font-bold flex items-center justify-center shrink-0">2</span>
-                  <div><span class="font-medium">Verify Available Food:</span> NGOs inspect safety checks before accepting.</div>
+                <div class="flex items-start gap-3 text-sm text-white/95">
+                  <span class="w-6 h-6 rounded-full bg-emerald-300 text-emerald-950 text-xs font-bold flex items-center justify-center shrink-0 shadow-sm">2</span>
+                  <div><span class="font-semibold text-white">Verify Available Food:</span> NGOs inspect safety checks before accepting.</div>
                 </div>
-                <div class="flex items-start gap-3 text-sm">
-                  <span class="w-6 h-6 rounded-full bg-[var(--link)]/15 text-[var(--link)] text-xs font-bold flex items-center justify-center shrink-0">3</span>
-                  <div><span class="font-medium">Track & Verify Profiles:</span> Live Pending → Accepted → Completed status plus Admin profile checks.</div>
+                <div class="flex items-start gap-3 text-sm text-white/95">
+                  <span class="w-6 h-6 rounded-full bg-sky-300 text-sky-950 text-xs font-bold flex items-center justify-center shrink-0 shadow-sm">3</span>
+                  <div><span class="font-semibold text-white">Track & Verify Profiles:</span> Live Pending → Accepted → Completed status plus Admin profile checks.</div>
                 </div>
               </div>
             </div>
@@ -973,7 +1088,7 @@
                           class="w-full px-3 py-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/40" />
                       </div>
                       <button type="submit"
-                        class="w-full py-2.5 px-4 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold hover:opacity-90 transition cursor-pointer">
+                        class="btn-grad-emerald w-full py-2.5 px-4 rounded-xl text-sm font-semibold hover:opacity-90 transition cursor-pointer">
                         Sign In to Food Bridge
                       </button>
                     </form>
@@ -1033,7 +1148,7 @@
                         New profiles start as <strong>Pending Verification</strong> until approved in the Admin Dashboard.
                       </p>
                       <button type="submit"
-                        class="w-full py-2.5 px-4 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold hover:opacity-90 transition cursor-pointer">
+                        class="btn-grad-emerald w-full py-2.5 px-4 rounded-xl text-sm font-semibold hover:opacity-90 transition cursor-pointer">
                         Register & Sign In
                       </button>
                     </form>
@@ -1049,18 +1164,19 @@
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     ${demoAccounts.map((acc) => `
                       <button type="button" data-action="quick-login" data-email="${acc.email}" data-pass="${acc.pass}"
-                        class="text-left p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)] hover:border-[var(--primary)]/60 transition cursor-pointer group">
+                        class="card-lift text-left p-3 rounded-xl border ${acc.cls} transition cursor-pointer group">
                         <div class="flex items-center justify-between gap-2">
-                          <span class="text-xs font-semibold group-hover:text-[var(--primary)] transition">${esc(acc.label)}</span>
-                          ${icon('arrow-right', 'w-3.5 h-3.5 text-[var(--muted-foreground)] group-hover:text-[var(--primary)] transition')}
+                          <span class="inline-flex items-center gap-1.5 text-xs font-bold">${icon(acc.iconName, 'w-3.5 h-3.5')} ${esc(acc.label)}</span>
+                          ${icon('arrow-right', 'w-3.5 h-3.5 opacity-75 group-hover:translate-x-0.5 transition')}
                         </div>
-                        <div class="text-xs text-[var(--muted-foreground)] mt-1 truncate font-mono">${esc(acc.email)}</div>
-                        <div class="text-xs text-[var(--muted-foreground)] font-mono">Pass: <span class="text-[var(--foreground)]">${esc(acc.pass)}</span></div>
+                        <div class="text-xs text-[var(--foreground)]/80 mt-1 truncate font-mono">${esc(acc.email)}</div>
+                        <div class="text-xs text-[var(--muted-foreground)] font-mono">Pass: <span class="text-[var(--foreground)] font-semibold">${esc(acc.pass)}</span></div>
                       </button>
                     `).join('')}
                   </div>
                 </div>
               </div>
+            </div>
             </div>
           </div>`;
       }
@@ -1071,24 +1187,25 @@
       function renderHeader(user) {
         const c = counts();
         const navItems = [
-          { id: 'donate', label: 'Donate Food', iconName: 'heart-hand', badge: getNgos().length, tone: 'bg-[var(--content)] text-[var(--muted-foreground)]' },
-          { id: 'available', label: 'View Available Food', iconName: 'bowl', badge: c.awaitingVerify || null, tone: 'bg-[var(--warning)]/20 text-[var(--warning)]' },
-          { id: 'tracking', label: 'Donation Tracking', iconName: 'truck', badge: (c.pending + c.accepted) || null, tone: 'bg-[var(--link)]/20 text-[var(--link)]' },
-          { id: 'admin', label: 'Admin Dashboard', iconName: 'shield-check', badge: c.pendingProfiles || null, tone: 'bg-[var(--error)]/15 text-[var(--error)]' }
+          { id: 'donate', label: 'Donate Food', iconName: 'heart-hand', badge: getNgos().length, tone: 'tint-emerald', activeCls: 'btn-grad-emerald' },
+          { id: 'available', label: 'View Available Food', iconName: 'bowl', badge: c.awaitingVerify || null, tone: 'tint-amber', activeCls: 'btn-grad-coral' },
+          { id: 'tracking', label: 'Donation Tracking', iconName: 'truck', badge: (c.pending + c.accepted) || null, tone: 'tint-sky', activeCls: 'btn-grad-sky' },
+          { id: 'admin', label: 'Admin Dashboard', iconName: 'shield-check', badge: c.pendingProfiles || null, tone: 'tint-rose', activeCls: 'btn-grad-rose' }
         ];
 
-        const btnClass = (active) =>
+        const btnClass = (item, active) =>
           active
-            ? 'bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm'
+            ? item.activeCls
             : 'text-[var(--foreground)] hover:bg-[var(--content)] border border-transparent hover:border-[var(--border)]';
 
         return `
-          <header class="sticky top-0 z-30 bg-[var(--card)]/95 backdrop-blur border-b border-[var(--border)]">
+          <header class="sticky top-0 z-30 bg-[var(--card)]/95 backdrop-blur border-b border-[var(--border)] shadow-sm">
+            <div class="brand-bar"></div>
             <div class="max-w-7xl mx-auto px-4 sm:px-6">
               <div class="h-16 flex items-center justify-between gap-3">
                 <!-- Brand -->
                 <button type="button" data-action="nav" data-view="donate" class="flex items-center gap-2.5 shrink-0 cursor-pointer">
-                  <div class="w-8 h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center">
+                  <div class="w-9 h-9 rounded-xl brand-mark flex items-center justify-center">
                     ${icon('heart-hand', 'w-4 h-4')}
                   </div>
                   <div class="text-left">
@@ -1103,10 +1220,10 @@
                     const active = ui.view === item.id;
                     return `
                       <button type="button" data-action="nav" data-view="${item.id}"
-                        class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer ${btnClass(active)}">
+                        class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer ${btnClass(item, active)}">
                         ${icon(item.iconName, 'w-4 h-4')}
                         <span>${esc(item.label)}</span>
-                        ${item.badge !== null ? `<span class="px-1.5 py-0.5 rounded-full text-xs leading-none font-bold tabular-nums ${active ? 'bg-black/20 text-[var(--primary-foreground)]' : item.tone}">${item.badge}</span>` : ''}
+                        ${item.badge !== null ? `<span class="px-1.5 py-0.5 rounded-full text-xs leading-none font-bold tabular-nums border ${active ? 'bg-white/25 border-white/30 text-white' : item.tone}">${item.badge}</span>` : ''}
                       </button>`;
                   }).join('')}
                 </nav>
@@ -1173,10 +1290,10 @@
                   const active = ui.view === item.id;
                   return `
                     <button type="button" data-action="nav" data-view="${item.id}"
-                      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition shrink-0 cursor-pointer ${btnClass(active)}">
+                      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition shrink-0 cursor-pointer ${btnClass(item, active)}">
                       ${icon(item.iconName, 'w-3.5 h-3.5')}
                       <span>${esc(item.label)}</span>
-                      ${item.badge !== null ? `<span class="px-1.5 py-0.5 rounded-full text-xs leading-none font-bold tabular-nums ${active ? 'bg-black/20 text-[var(--primary-foreground)]' : item.tone}">${item.badge}</span>` : ''}
+                      ${item.badge !== null ? `<span class="px-1.5 py-0.5 rounded-full text-xs leading-none font-bold tabular-nums border ${active ? 'bg-white/25 border-white/30 text-white' : item.tone}">${item.badge}</span>` : ''}
                     </button>`;
                 }).join('')}
               </nav>
@@ -1229,7 +1346,7 @@
               </div>
               <div class="flex items-center gap-2">
                 <button type="button" data-action="open-donate-modal" data-ngo-id=""
-                  class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold hover:opacity-90 transition cursor-pointer">
+                  class="btn-grad-emerald inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold hover:opacity-90 transition cursor-pointer">
                   ${icon('plus', 'w-4 h-4')}
                   <span>Donate Food Now</span>
                 </button>
@@ -1270,11 +1387,11 @@
                   const info = ngo.ngoInfo || { hours: '9:00 AM – 8:00 PM', dailyCapacity: 150, currentNeed: 40, distanceKm: 3.5, acceptedFood: ['Cooked Meals', 'Dry Rations'] };
                   const donationCount = db.donations.filter((d) => d.ngoId === ngo.id).length;
                   return `
-                    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[var(--primary)]/45 transition">
+                    <article class="card-lift bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[var(--primary)]/50 shadow-sm">
                       <div class="space-y-3">
                         <div class="flex items-start justify-between gap-3">
                           <div class="flex items-start gap-3 min-w-0">
-                            <div class="w-10 h-10 rounded-xl bg-[var(--success)]/12 text-[var(--success)] flex items-center justify-center shrink-0">
+                            <div class="w-10 h-10 rounded-xl tint-emerald border flex items-center justify-center shrink-0">
                               ${icon('building', 'w-5 h-5')}
                             </div>
                             <div class="min-w-0">
@@ -1289,15 +1406,15 @@
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[var(--muted-foreground)] pt-1">
                           <div class="flex items-start gap-1.5">
-                            ${icon('map-pin', 'w-3.5 h-3.5 mt-0.5 text-[var(--primary)]')}
+                            ${icon('map-pin', 'w-3.5 h-3.5 mt-0.5 text-[var(--coral)]')}
                             <span>${esc(ngo.address)}</span>
                           </div>
                           <div class="flex items-center gap-1.5">
-                            ${icon('phone', 'w-3.5 h-3.5 text-[var(--primary)]')}
+                            ${icon('phone', 'w-3.5 h-3.5 text-[var(--link)]')}
                             <span class="font-mono">${esc(ngo.phone)}</span>
                           </div>
                           <div class="flex items-center gap-1.5">
-                            ${icon('clock', 'w-3.5 h-3.5 text-[var(--muted-foreground)]')}
+                            ${icon('clock', 'w-3.5 h-3.5 text-[var(--warning)]')}
                             <span>${esc(info.hours)}</span>
                           </div>
                           <div class="flex items-center gap-1.5">
@@ -1307,9 +1424,7 @@
                         </div>
 
                         <div class="flex flex-wrap gap-1.5 pt-1">
-                          ${(info.acceptedFood || []).map((cat) => `
-                            <span class="px-2 py-0.5 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-xs text-[var(--muted-foreground)]">${esc(cat)}</span>
-                          `).join('')}
+                          ${(info.acceptedFood || []).map((cat) => catPill(cat)).join('')}
                         </div>
                       </div>
 
@@ -1323,7 +1438,7 @@
                             Details
                           </button>
                           <button type="button" data-action="open-donate-modal" data-ngo-id="${ngo.id}"
-                            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition cursor-pointer">
+                            class="btn-grad-emerald inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold hover:opacity-90 transition cursor-pointer">
                             ${icon('heart-hand', 'w-3.5 h-3.5')}
                             <span>Donate Here</span>
                           </button>
@@ -1439,10 +1554,13 @@
                   const canComplete = (isNgo || isAdmin || (isVol && d.volunteerId === user.id)) && d.status === 'accepted';
 
                   return `
-                    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[var(--primary)]/40 transition">
+                    <article class="card-lift bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[var(--primary)]/50 shadow-sm">
                       <div class="space-y-3">
                         <div class="flex items-center justify-between gap-2">
-                          <span class="text-xs font-mono text-[var(--muted-foreground)]">${esc(d.id)} · ${esc(d.category)}</span>
+                          <div class="flex items-center gap-1.5 min-w-0">
+                            <span class="text-xs font-mono text-[var(--muted-foreground)] font-semibold">${esc(d.id)}</span>
+                            ${catPill(d.category)}
+                          </div>
                           <span class="px-2 py-0.5 rounded-full border text-xs font-medium whitespace-nowrap ${exp.cls}">${esc(exp.text)}</span>
                         </div>
 
@@ -1552,13 +1670,13 @@
         });
 
         const statusButtons = [
-          { id: 'all', label: 'All Donations', count: db.donations.length, cls: 'text-[var(--foreground)]' },
-          { id: 'pending', label: 'Pending', count: c.pending, cls: 'text-[var(--warning)]' },
-          { id: 'accepted', label: 'Accepted', count: c.accepted, cls: 'text-[var(--link)]' },
-          { id: 'completed', label: 'Completed', count: c.completed, cls: 'text-[var(--success)]' }
+          { id: 'all', label: 'All Donations', count: db.donations.length, cls: 'text-[var(--primary)]', kpi: 'kpi-emerald' },
+          { id: 'pending', label: 'Pending', count: c.pending, cls: 'text-[var(--warning)]', kpi: 'kpi-amber' },
+          { id: 'accepted', label: 'Accepted', count: c.accepted, cls: 'text-[var(--link)]', kpi: 'kpi-sky' },
+          { id: 'completed', label: 'Completed', count: c.completed, cls: 'text-[var(--success)]', kpi: 'kpi-emerald' }
         ];
         if (db.donations.some((d) => d.status === 'flagged')) {
-          statusButtons.push({ id: 'flagged', label: 'Flagged', count: db.donations.filter((d) => d.status === 'flagged').length, cls: 'text-[var(--error)]' });
+          statusButtons.push({ id: 'flagged', label: 'Flagged', count: db.donations.filter((d) => d.status === 'flagged').length, cls: 'text-[var(--error)]', kpi: 'kpi-coral' });
         }
 
         function renderStepper(status) {
@@ -1577,24 +1695,24 @@
                 const done = i < idx;
                 const current = i === idx;
                 const dotCls = done
-                  ? 'bg-[var(--success)] text-[var(--primary-foreground)] border-[var(--success)]'
+                  ? 'bg-[var(--success)] text-white border-[var(--success)]'
                   : current
                   ? (status === 'completed'
-                      ? 'bg-[var(--success)] text-[var(--primary-foreground)] border-[var(--success)]'
+                      ? 'bg-[var(--success)] text-white border-[var(--success)]'
                       : status === 'accepted'
-                      ? 'bg-[var(--link)] text-[var(--primary-foreground)] border-[var(--link)]'
-                      : 'bg-[var(--warning)] text-[var(--primary-foreground)] border-[var(--warning)]')
+                      ? 'bg-[var(--link)] text-white border-[var(--link)]'
+                      : 'bg-[var(--warning)] text-white border-[var(--warning)]')
                   : 'bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--border)]';
-                const lineCls = i < idx ? 'bg-[var(--success)]' : 'bg-[var(--border)]';
+                const lineCls = i < idx ? 'bg-gradient-to-r from-[var(--success)] to-[var(--link)]' : 'bg-[var(--border)]';
                 return `
                   <div class="flex items-center gap-2 ${i < 2 ? 'flex-1' : ''}">
                     <div class="flex items-center gap-1.5 shrink-0">
-                      <span class="w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center ${dotCls}">
+                      <span class="w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center shadow-sm ${dotCls}">
                         ${done || (current && status === 'completed') ? '✓' : i + 1}
                       </span>
                       <span class="text-xs font-semibold ${current || done ? 'text-[var(--foreground)]' : 'text-[var(--muted-foreground)]'}">${step}</span>
                     </div>
-                    ${i < 2 ? `<div class="h-0.5 flex-1 rounded-full ${lineCls}"></div>` : ''}
+                    ${i < 2 ? `<div class="h-1 flex-1 rounded-full ${lineCls}"></div>` : ''}
                   </div>`;
               }).join('')}
             </div>`;
@@ -1622,9 +1740,9 @@
                 const active = ui.trackStatusFilter === sb.id;
                 return `
                   <button type="button" data-action="track-status-filter" data-filter="${sb.id}"
-                    class="text-left p-3.5 rounded-2xl border transition cursor-pointer ${active ? 'bg-[var(--card)] border-[var(--primary)] ring-2 ring-[var(--primary)]/20 shadow-sm' : 'bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)]/40'}">
-                    <div class="text-xs font-medium text-[var(--muted-foreground)]">${esc(sb.label)}</div>
-                    <div class="text-2xl font-bold tabular-nums mt-1 ${sb.cls}">${sb.count}</div>
+                    class="card-lift text-left p-4 rounded-2xl border transition cursor-pointer ${sb.kpi} ${active ? 'ring-2 ring-[var(--primary)]/35 shadow-md' : 'hover:border-[var(--primary)]/50 shadow-sm'}">
+                    <div class="text-xs font-semibold text-[var(--muted-foreground)]">${esc(sb.label)}</div>
+                    <div class="text-2xl font-extrabold tabular-nums mt-1 ${sb.cls}">${sb.count}</div>
                   </button>`;
               }).join('')}
             </div>
@@ -1780,21 +1898,21 @@
 
             <!-- KPI Row -->
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-              <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4">
-                <div class="text-xs text-[var(--muted-foreground)]">Registered Profiles</div>
-                <div class="text-2xl font-bold tabular-nums mt-1">${nonAdmins.length}</div>
+              <div class="kpi-sky border rounded-2xl p-4 shadow-sm">
+                <div class="text-xs font-semibold text-[var(--muted-foreground)]">Registered Profiles</div>
+                <div class="text-2xl font-extrabold tabular-nums mt-1 text-[var(--link)]">${nonAdmins.length}</div>
               </div>
-              <div class="bg-[var(--card)] border ${c.pendingProfiles > 0 ? 'border-[var(--warning)]/50' : 'border-[var(--border)]'} rounded-2xl p-4">
-                <div class="text-xs text-[var(--muted-foreground)]">Pending Verifications</div>
-                <div class="text-2xl font-bold tabular-nums mt-1 text-[var(--warning)]">${c.pendingProfiles}</div>
+              <div class="kpi-amber border rounded-2xl p-4 shadow-sm">
+                <div class="text-xs font-semibold text-[var(--muted-foreground)]">Pending Verifications</div>
+                <div class="text-2xl font-extrabold tabular-nums mt-1 text-[var(--warning)]">${c.pendingProfiles}</div>
               </div>
-              <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4">
-                <div class="text-xs text-[var(--muted-foreground)]">Verified Profiles</div>
-                <div class="text-2xl font-bold tabular-nums mt-1 text-[var(--success)]">${c.verifiedProfiles}</div>
+              <div class="kpi-emerald border rounded-2xl p-4 shadow-sm">
+                <div class="text-xs font-semibold text-[var(--muted-foreground)]">Verified Profiles</div>
+                <div class="text-2xl font-extrabold tabular-nums mt-1 text-[var(--success)]">${c.verifiedProfiles}</div>
               </div>
-              <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4">
-                <div class="text-xs text-[var(--muted-foreground)]">Active / Completed</div>
-                <div class="text-2xl font-bold tabular-nums mt-1">${c.pending + c.accepted} <span class="text-sm font-normal text-[var(--muted-foreground)]">/ ${c.completed}</span></div>
+              <div class="kpi-coral border rounded-2xl p-4 shadow-sm">
+                <div class="text-xs font-semibold text-[var(--muted-foreground)]">Active / Completed</div>
+                <div class="text-2xl font-extrabold tabular-nums mt-1 text-[var(--coral)]">${c.pending + c.accepted} <span class="text-sm font-semibold text-[var(--muted-foreground)]">/ ${c.completed}</span></div>
               </div>
             </div>
 
@@ -2309,7 +2427,7 @@
         else if (ui.view === 'admin') body = renderAdminView(user);
 
         app.innerHTML = `
-          <div class="min-h-screen flex flex-col bg-[var(--background)]">
+          <div class="min-h-screen flex flex-col">
             ${renderHeader(user)}
             <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
               ${renderVerificationBanner(user)}
